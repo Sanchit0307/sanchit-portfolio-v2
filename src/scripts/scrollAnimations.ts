@@ -1,11 +1,19 @@
 import { inView, animate } from 'motion';
 
+// Maintain observer cleanup callbacks to avoid duplicate observers across View Transitions
+let activeCleanups: Array<() => void> = [];
+
 export function initScrollAnimations() {
   if (typeof window === 'undefined') return;
+
+  // Clean up existing observers from previous navigations
+  activeCleanups.forEach((cleanup) => cleanup());
+  activeCleanups = [];
 
   // Respect user preference for reduced motion
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {
+    document.documentElement.classList.remove('motion-ready');
     document.querySelectorAll<HTMLElement>('[data-animate], [data-animate-item], [data-hero-animate], [data-hero-portrait]').forEach((el) => {
       el.style.opacity = '1';
       el.style.transform = 'none';
@@ -14,12 +22,13 @@ export function initScrollAnimations() {
     return;
   }
 
+  // Ensure motion-ready class is present
   document.documentElement.classList.add('motion-ready');
 
-  // Helper: check if element is already within the visible viewport on mount/page-enter
-  const isElementInViewport = (el: HTMLElement) => {
+  // Helper: check if element is already within the visible viewport on mount
+  const isElementInInitialViewport = (el: HTMLElement) => {
     const rect = el.getBoundingClientRect();
-    return rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    return rect.top < window.innerHeight * 0.88 && rect.bottom > 0;
   };
 
   // 1. Hero Staggered Entrance (on homepage)
@@ -33,10 +42,10 @@ export function initScrollAnimations() {
       }
       animate(
         el,
-        { opacity: [0, 1], y: [18, 0] },
+        { opacity: [0, 1], y: [10, 0] },
         {
-          duration: 0.55,
-          delay: 0.06 + index * 0.08,
+          duration: 0.5,
+          delay: 0.04 + index * 0.06,
           easing: [0.16, 1, 0.3, 1],
         }
       ).finished.then(() => {
@@ -52,10 +61,10 @@ export function initScrollAnimations() {
   if (portrait && !portrait.classList.contains('is-revealed')) {
     animate(
       portrait,
-      { opacity: [0, 1], scale: [0.98, 1], y: [14, 0] },
+      { opacity: [0, 1], scale: [0.99, 1], y: [8, 0] },
       {
-        duration: 0.65,
-        delay: 0.15,
+        duration: 0.55,
+        delay: 0.08,
         easing: [0.16, 1, 0.3, 1],
       }
     ).finished.then(() => {
@@ -68,11 +77,12 @@ export function initScrollAnimations() {
   // 3. Scroll-triggered fade-up sections
   const fadeUpElements = document.querySelectorAll<HTMLElement>('[data-animate="fade-up"]:not(.is-revealed)');
   fadeUpElements.forEach((el) => {
-    if (isElementInViewport(el)) {
+    if (isElementInInitialViewport(el)) {
+      // Element is already in view on initial load: reveal smoothly without vertical jumping
       animate(
         el,
-        { opacity: [0, 1], y: [16, 0] },
-        { duration: 0.5, easing: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1] },
+        { duration: 0.35, easing: [0.16, 1, 0.3, 1] }
       ).finished.then(() => {
         el.classList.add('is-revealed');
         el.style.opacity = '';
@@ -81,13 +91,13 @@ export function initScrollAnimations() {
       return;
     }
 
-    inView(
+    const stop = inView(
       el,
       () => {
         animate(
           el,
-          { opacity: [0, 1], y: [22, 0] },
-          { duration: 0.6, easing: [0.16, 1, 0.3, 1] }
+          { opacity: [0, 1], y: [18, 0] },
+          { duration: 0.55, easing: [0.16, 1, 0.3, 1] }
         ).finished.then(() => {
           el.classList.add('is-revealed');
           el.style.opacity = '';
@@ -96,25 +106,44 @@ export function initScrollAnimations() {
       },
       { margin: '0px 0px -40px 0px' }
     );
+    activeCleanups.push(stop);
   });
 
   // 4. Staggered containers & card groups (Project cards, skills, timeline entries, stats)
   const staggerContainers = document.querySelectorAll<HTMLElement>('[data-animate="stagger"]:not(.is-revealed)');
   staggerContainers.forEach((container) => {
-    const isAboveFold = isElementInViewport(container);
-    const triggerMargin = isAboveFold ? '0px' : '0px 0px -60px 0px';
+    if (isElementInInitialViewport(container)) {
+      // Already in viewport on page load: reveal items smoothly without jarring displacement
+      const items = container.querySelectorAll<HTMLElement>('[data-animate-item]:not(.is-revealed)');
+      if (items.length > 0) {
+        items.forEach((item, index) => {
+          const delay = Math.min(index * 0.04, 0.2);
+          animate(
+            item,
+            { opacity: [0, 1] },
+            { duration: 0.35, delay, easing: [0.16, 1, 0.3, 1] }
+          ).finished.then(() => {
+            item.classList.add('is-revealed');
+            item.style.opacity = '';
+            item.style.transform = '';
+          });
+        });
+      }
+      container.classList.add('is-revealed');
+      return;
+    }
 
-    inView(
+    const stop = inView(
       container,
       () => {
         const items = container.querySelectorAll<HTMLElement>('[data-animate-item]:not(.is-revealed)');
         if (items.length > 0) {
           items.forEach((item, index) => {
-            const delay = Math.min(index * 0.08, 0.4);
+            const delay = Math.min(index * 0.06, 0.3);
             animate(
               item,
-              { opacity: [0, 1], y: [20, 0], scale: [0.985, 1] },
-              { duration: 0.55, delay, easing: [0.16, 1, 0.3, 1] }
+              { opacity: [0, 1], y: [16, 0], scale: [0.99, 1] },
+              { duration: 0.5, delay, easing: [0.16, 1, 0.3, 1] }
             ).finished.then(() => {
               item.classList.add('is-revealed');
               item.style.opacity = '';
@@ -124,24 +153,26 @@ export function initScrollAnimations() {
         }
         container.classList.add('is-revealed');
       },
-      { margin: triggerMargin }
+      { margin: '0px 0px -50px 0px' }
     );
+    activeCleanups.push(stop);
   });
 
   // 5. Timeline Track Progress Animation
   const timelineTracks = document.querySelectorAll<HTMLElement>('[data-timeline-track]');
   timelineTracks.forEach((track) => {
-    inView(
+    const stop = inView(
       track,
       () => {
         animate(
           track,
           { scaleY: [0, 1] },
-          { duration: 0.75, easing: [0.16, 1, 0.3, 1] }
+          { duration: 0.7, easing: [0.16, 1, 0.3, 1] }
         );
       },
       { margin: '0px 0px -40px 0px' }
     );
+    activeCleanups.push(stop);
   });
 
   // 6. Smooth anchor scrolling for in-page hashes only (avoids cross-page scroll jumps)

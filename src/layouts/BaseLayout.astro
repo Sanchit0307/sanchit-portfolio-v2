@@ -74,7 +74,7 @@ const pageTransition = {
 
     <ClientRouter />
 
-    <!-- Avoid theme flicker script (runs synchronously on initial load and View Transitions swap) -->
+    <!-- Avoid theme flicker & layout-jump script (runs synchronously before body paint) -->
     <script is:inline>
       function applyTheme(targetDoc) {
         const doc = targetDoc || document;
@@ -92,8 +92,17 @@ const pageTransition = {
         }
       }
       applyTheme();
+
+      // Establish motion-ready status synchronously before body parse to prevent FOUC / layout snaps
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-ready');
+      }
+
       document.addEventListener('astro:before-swap', (ev) => {
         applyTheme(ev.newDocument);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          ev.newDocument.documentElement.classList.add('motion-ready');
+        }
       });
       document.addEventListener('astro:after-swap', () => {
         applyTheme(document);
@@ -115,8 +124,9 @@ const pageTransition = {
 
     <script>
       import { initScrollAnimations } from '../scripts/scrollAnimations';
-      initScrollAnimations();
-      document.addEventListener('astro:page-load', initScrollAnimations);
+      document.addEventListener('astro:page-load', () => {
+        initScrollAnimations();
+      });
     </script>
   </body>
 </html>

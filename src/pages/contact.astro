@@ -3,6 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import ContactForm from '../components/ui/ContactForm';
 import { PERSONAL_INFO } from '../data/siteData';
+
+const gmailParams = new URLSearchParams({
+  view: 'cm',
+  fs: '1',
+  to: PERSONAL_INFO.email,
+  su: 'General Enquiry',
+  body: 'Hello Sanchit,',
+});
+const directGmailUrl = `https://mail.google.com/mail/?${gmailParams.toString()}`;
 ---
 
 <BaseLayout
@@ -15,15 +24,28 @@ import { PERSONAL_INFO } from '../data/siteData';
   />
 
   <div class="space-y-12">
-    <!-- Main Email Headline -->
-    <div data-animate="fade-up">
+    <!-- Main Email Headline with Gmail Compose & Copy Fallback -->
+    <div data-animate="fade-up" class="flex flex-wrap items-center gap-4">
       <a
-        href={`mailto:${PERSONAL_INFO.email}`}
+        href={directGmailUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         class="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[var(--color-primary)] hover:opacity-80 transition-opacity inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] rounded"
+
       >
         <span>{PERSONAL_INFO.email}</span>
         <span class="text-xl sm:text-3xl text-[var(--color-secondary)] font-normal">↗</span>
       </a>
+
+      <button
+        id="copy-email-btn"
+        type="button"
+        data-email={PERSONAL_INFO.email}
+        class="btn-secondary text-xs h-8 px-3 inline-flex items-center gap-1.5 cursor-pointer"
+        aria-label="Copy email address"
+      >
+        <span id="copy-email-text">Copy Email</span>
+      </button>
     </div>
 
     <!-- Verified Action Buttons Row -->
@@ -70,4 +92,27 @@ import { PERSONAL_INFO } from '../data/siteData';
       <ContactForm client:load />
     </div>
   </div>
+
+  <script>
+    function setupCopyEmail() {
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyText = document.getElementById('copy-email-text');
+      if (!copyBtn || !copyText) return;
+
+      copyBtn.onclick = async () => {
+        const email = copyBtn.getAttribute('data-email') || 'Sanchitmarwah03@gmail.com';
+        try {
+          await navigator.clipboard.writeText(email);
+          copyText.textContent = '✓ Copied';
+          setTimeout(() => {
+            copyText.textContent = 'Copy Email';
+          }, 2000);
+        } catch {
+          copyText.textContent = 'Email Copied';
+        }
+      };
+    }
+    setupCopyEmail();
+    document.addEventListener('astro:page-load', setupCopyEmail);
+  </script>
 </BaseLayout>
