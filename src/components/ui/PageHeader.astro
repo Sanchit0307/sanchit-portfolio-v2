@@ -1,19 +1,44 @@
 ---
+import RevealText from './RevealText.astro';
+
 interface Props {
   title: string;
   description: string;
+  eyebrow?: string;
+  meta?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, eyebrow, meta } = Astro.props;
 ---
 
-<div class="mb-12 sm:mb-16 pb-8 sm:pb-10 border-b border-[var(--color-border)]" data-animate="fade-up">
+<header class="mb-10 sm:mb-12 pb-8 border-b border-[var(--color-border)]">
+  {(eyebrow || meta) && (
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      {eyebrow ? (
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0" aria-hidden="true"></span>
+          <span class="font-mono text-xs tracking-[0.12em] uppercase text-[var(--color-secondary)] font-medium">
+            {eyebrow}
+          </span>
+        </div>
+      ) : (
+        <span></span>
+      )}
+
+      {meta && (
+        <span class="font-mono tabular-nums-ui text-xs text-[var(--color-secondary)] px-3 py-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]">
+          {meta}
+        </span>
+      )}
+    </div>
+  )}
+
   <div class="space-y-3 sm:space-y-4 max-w-3xl">
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.035em] text-[var(--color-primary)] leading-[1.12]">
+    <RevealText tag="h1" class="text-headline-lg text-[var(--color-primary)]">
       {title}
-    </h1>
-    <p class="text-base sm:text-lg text-[var(--color-secondary)] leading-relaxed">
+    </RevealText>
+    <p class="text-base sm:text-lg text-[var(--color-secondary)] leading-[1.65]">
       {description}
     </p>
   </div>
-</div>
+</header>

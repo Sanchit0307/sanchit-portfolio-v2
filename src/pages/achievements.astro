@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
 ---
 
 <BaseLayout
@@ -8,111 +9,146 @@ import PageHeader from '../components/ui/PageHeader.astro';
   description="A record of my academic journey, certifications, experiences and milestones along the way."
 >
   <PageHeader
+    eyebrow="Journey"
     title="Learning, growth and milestones."
     description="A record of my academic journey, certifications, experiences and milestones along the way."
   />
 
-  <div class="space-y-12 max-w-4xl" data-animate="stagger">
-    <!-- Section 1: Academic Milestones -->
-    <section class="space-y-6" data-animate-item>
-      <div class="flex items-center gap-2 font-mono text-xs sm:text-sm text-[var(--color-secondary)]">
-        <span>/ 01</span>
-        <h2 class="text-lg sm:text-xl font-normal text-[var(--color-primary)] font-sans">
-          Academic Foundations
-        </h2>
-      </div>
+  <div>
+    <!-- Section 1: Academic Foundations (Open 3-col hairline-topped grid) -->
+    <section class="pb-14 sm:pb-16 space-y-8">
+      <SectionHeading
+        index="/ 01"
+        label="Academic Foundations"
+        href="/journey"
+        linkLabel="View Timeline View"
+      />
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5" data-animate="stagger">
-        <div data-animate-item class="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs space-y-2.5">
-          <div class="flex items-center justify-between text-xs sm:text-[13px] font-mono text-[var(--color-secondary)]">
-            <span>2025 – 2029</span>
-            <span class="chip text-[11px] px-2 py-0.5">Ongoing</span>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10" data-animate="stagger">
+        <article
+          data-animate-item
+          class="pt-6 border-t border-[var(--color-border-strong)] space-y-3"
+        >
+          <div class="flex items-center justify-between gap-2 text-xs font-mono">
+            <span class="tabular-nums-ui text-[var(--color-secondary)]">2025 – 2029</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-accent)]/30 font-medium">
+              Ongoing
+            </span>
           </div>
-          <h3 class="text-base sm:text-lg font-medium text-[var(--color-primary)] pt-1">
+          <h3 class="text-lg sm:text-xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
             B.Tech Computer Science & Engineering
           </h3>
-          <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed">
+          <p class="text-sm sm:text-[15px] text-[var(--color-secondary)] leading-[1.68]">
             SRM University, Sonepat. Pursuing undergraduate engineering coursework with focus on software development and computer science core.
           </p>
-        </div>
+        </article>
 
-        <div data-animate-item class="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs space-y-2.5">
-          <div class="flex items-center justify-between text-xs sm:text-[13px] font-mono text-[var(--color-secondary)]">
-            <span>CBSE</span>
-            <span class="chip text-[11px] px-2 py-0.5">Completed</span>
+        <article
+          data-animate-item
+          class="pt-6 border-t border-[var(--color-border-strong)] space-y-3"
+        >
+          <div class="flex items-center justify-between gap-2 text-xs font-mono">
+            <span class="text-[var(--color-secondary)]">CBSE</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-[var(--color-border)] text-[var(--color-secondary)]">
+              Completed
+            </span>
           </div>
-          <h3 class="text-base sm:text-lg font-medium text-[var(--color-primary)] pt-1">
+          <h3 class="text-lg sm:text-xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
             Senior Secondary (Class 12)
           </h3>
-          <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed">
+          <p class="text-sm sm:text-[15px] text-[var(--color-secondary)] leading-[1.68]">
             Central Board of Secondary Education. Completed secondary qualification with science and mathematics discipline.
           </p>
-        </div>
+        </article>
 
-        <div data-animate-item class="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs space-y-2.5">
-          <div class="flex items-center justify-between text-xs sm:text-[13px] font-mono text-[var(--color-secondary)]">
-            <span>CBSE</span>
-            <span class="chip text-[11px] px-2 py-0.5">Completed</span>
+        <article
+          data-animate-item
+          class="pt-6 border-t border-[var(--color-border-strong)] space-y-3"
+        >
+          <div class="flex items-center justify-between gap-2 text-xs font-mono">
+            <span class="text-[var(--color-secondary)]">CBSE</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-[var(--color-border)] text-[var(--color-secondary)]">
+              Completed
+            </span>
           </div>
-          <h3 class="text-base sm:text-lg font-medium text-[var(--color-primary)] pt-1">
+          <h3 class="text-lg sm:text-xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
             Secondary Education (Class 10)
           </h3>
-          <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed">
+          <p class="text-sm sm:text-[15px] text-[var(--color-secondary)] leading-[1.68]">
             Doon Public School, Paschim Vihar, New Delhi. Completed secondary schooling curriculum.
           </p>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- Section 2: Technical Platform Deployments -->
-    <section class="space-y-6" data-animate-item>
-      <div class="flex items-center gap-2 font-mono text-xs sm:text-sm text-[var(--color-secondary)]">
-        <span>/ 02</span>
-        <h2 class="text-lg sm:text-xl font-normal text-[var(--color-primary)] font-sans">
-          Technical Platform Releases
-        </h2>
-      </div>
+    <!-- Section 2: Technical Platform Releases (Full-bleed tonal band) -->
+    <section class="full-bleed-band border-t border-[var(--color-border)] py-14 sm:py-16 space-y-8">
+      <SectionHeading
+        index="/ 02"
+        label="Technical Platform Releases"
+      />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-animate="stagger">
-        <div data-animate-item class="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs space-y-2.5">
-          <div class="flex items-center justify-between text-xs sm:text-[13px] font-mono text-[var(--color-secondary)]">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12" data-animate="stagger">
+        <article
+          data-animate-item
+          class="pt-6 border-t border-[var(--color-border-strong)] space-y-3.5"
+        >
+          <div class="flex items-center justify-between gap-3 text-xs font-mono text-[var(--color-secondary)]">
             <span>Civic Platform</span>
-            <a href="https://delhicomplaintportal.vercel.app" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-primary)] transition-colors">
-              Live Deployment ↗
+            <a
+              href="https://delhicomplaintportal.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-underline arrow-shift arrow-shift-ne inline-flex items-center gap-1 hover:text-[var(--color-primary)] transition-colors py-0.5"
+            >
+              <span>Live Deployment</span>
+              <span class="arrow-glyph text-[11px]" aria-hidden="true">↗</span>
             </a>
           </div>
-          <h3 class="text-base sm:text-lg font-medium text-[var(--color-primary)]">
+          <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
             Delhi NCR Complaint Portal
           </h3>
-          <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed">
+          <p class="text-[15px] sm:text-base text-[var(--color-secondary)] leading-[1.68] max-w-[56ch]">
             Built an AI-assisted formal grievance drafting tool serving citizens across Delhi NCR with direct routing to municipal administrative bodies.
           </p>
-        </div>
+        </article>
 
-        <div data-animate-item class="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs space-y-2.5">
-          <div class="flex items-center justify-between text-xs sm:text-[13px] font-mono text-[var(--color-secondary)]">
+        <article
+          data-animate-item
+          class="pt-6 border-t border-[var(--color-border-strong)] space-y-3.5"
+        >
+          <div class="flex items-center justify-between gap-3 text-xs font-mono text-[var(--color-secondary)]">
             <span>Collaborative System</span>
-            <a href="https://aryan689t.github.io/KisanSetu_V1/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-primary)] transition-colors">
-              Live Platform ↗
+            <a
+              href="https://aryan689t.github.io/KisanSetu_V1/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-underline arrow-shift arrow-shift-ne inline-flex items-center gap-1 hover:text-[var(--color-primary)] transition-colors py-0.5"
+            >
+              <span>Live Platform</span>
+              <span class="arrow-glyph text-[11px]" aria-hidden="true">↗</span>
             </a>
           </div>
-          <h3 class="text-base sm:text-lg font-medium text-[var(--color-primary)]">
+          <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
             Annagati (formerly Kisan Setu)
           </h3>
-          <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed">
+          <p class="text-[15px] sm:text-base text-[var(--color-secondary)] leading-[1.68] max-w-[56ch]">
             Architected frontend development and user authorization for an agricultural mandi queue and MSP digital token booking platform.
           </p>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- Section 3: Engineering Consistency Note -->
-    <section class="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)] space-y-2" data-animate-item>
-      <div class="flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[var(--color-primary)]">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+    <!-- Section 3: Ongoing Milestones Note (Quiet left-accented editorial callout) -->
+    <section
+      class="mt-12 sm:mt-14 pl-5 sm:pl-6 py-2 border-l-2 border-[var(--color-accent)] max-w-3xl space-y-2"
+      data-animate="fade-up"
+    >
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.1em] font-medium text-[var(--color-primary)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0" aria-hidden="true"></span>
         <span>Ongoing Milestones</span>
       </div>
-      <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed">
+      <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-[1.68]">
         Active participation in hackathons, competitive programming, and technical contributions will be documented here as results are officially validated. All milestones presented here reflect verified achievements only.
       </p>
     </section>

@@ -228,7 +228,7 @@ export default function ContactForm() {
               if (errors.name) setErrors({ ...errors, name: '' });
             }}
             placeholder="Alex Doe"
-            className={`w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg border bg-[var(--bg-page)] text-[var(--color-primary)] placeholder-[var(--color-secondary)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition-all ${
+            className={`w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg border bg-[var(--bg-page)] text-[var(--color-primary)] placeholder-[var(--color-secondary)]/50 focus:outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all ${
               errors.name ? 'border-red-500' : 'border-[var(--color-border)]'
             }`}
             aria-invalid={errors.name ? 'true' : 'false'}
@@ -255,7 +255,7 @@ export default function ContactForm() {
               if (errors.email) setErrors({ ...errors, email: '' });
             }}
             placeholder="alex@example.com"
-            className={`w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg border bg-[var(--bg-page)] text-[var(--color-primary)] placeholder-[var(--color-secondary)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition-all ${
+            className={`w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg border bg-[var(--bg-page)] text-[var(--color-primary)] placeholder-[var(--color-secondary)]/50 focus:outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all ${
               errors.email ? 'border-red-500' : 'border-[var(--color-border)]'
             }`}
             aria-invalid={errors.email ? 'true' : 'false'}
@@ -280,7 +280,7 @@ export default function ContactForm() {
               setFormData({ ...formData, purpose: e.target.value });
               if (errors.purpose) setErrors({ ...errors, purpose: '' });
             }}
-            className={`w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg border bg-[var(--bg-page)] text-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition-all ${
+            className={`w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg border bg-[var(--bg-page)] text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all ${
               errors.purpose ? 'border-red-500' : 'border-[var(--color-border)]'
             }`}
           >
@@ -311,7 +311,7 @@ export default function ContactForm() {
               if (errors.message) setErrors({ ...errors, message: '' });
             }}
             placeholder="Write your note, proposal or enquiry here..."
-            className={`w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg border bg-[var(--bg-page)] text-[var(--color-primary)] placeholder-[var(--color-secondary)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition-all resize-y ${
+            className={`w-full px-3.5 py-2.5 text-sm sm:text-base rounded-lg border bg-[var(--bg-page)] text-[var(--color-primary)] placeholder-[var(--color-secondary)]/50 focus:outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/20 transition-all resize-y ${
               errors.message ? 'border-red-500' : 'border-[var(--color-border)]'
             }`}
             aria-invalid={errors.message ? 'true' : 'false'}
@@ -325,11 +325,11 @@ export default function ContactForm() {
         </div>
 
         {/* Submit Button */}
-        <div className="pt-2 flex items-center justify-between">
+        <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="btn-primary cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="btn-primary arrow-shift arrow-shift-ne cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <span className="inline-flex items-center gap-2">
@@ -342,12 +342,12 @@ export default function ContactForm() {
             ) : (
               <span className="inline-flex items-center gap-1.5">
                 <span>Send Message</span>
-                <span className="text-xs">↗</span>
+                <span className="arrow-glyph text-xs" aria-hidden="true">↗</span>
               </span>
             )}
           </button>
 
-          <span className="text-[11px] font-mono text-[var(--color-secondary)]">
+          <span className="text-[11px] font-mono text-[var(--color-secondary)] whitespace-nowrap">
             Opens Gmail Compose
           </span>
         </div>

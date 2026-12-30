@@ -1,0 +1,42 @@
+---
+interface Props {
+  tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'div' | 'span';
+  lines?: string[];
+  class?: string;
+  delay?: number;
+}
+
+const {
+  tag = 'h2',
+  lines,
+  class: className = '',
+  delay = 0,
+} = Astro.props;
+
+const Tag = tag;
+---
+
+<Tag
+  class:list={[className]}
+  data-reveal-lines
+  data-reveal-delay={delay > 0 ? String(delay) : undefined}
+>
+  {lines && lines.length > 0 ? (
+    lines.map((line, index) => (
+      <>
+        <span class="reveal-line-mask">
+          <span class="reveal-line-inner" data-reveal-line>
+            {line}
+          </span>
+        </span>
+        {index < lines.length - 1 ? ' ' : null}
+      </>
+    ))
+  ) : (
+    <span class="reveal-line-mask">
+      <span class="reveal-line-inner" data-reveal-line>
+        <slot />
+      </span>
+    </span>
+  )}
+</Tag>

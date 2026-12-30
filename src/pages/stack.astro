@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import TechIcon from '../components/ui/TechIcon.astro';
 import { VERIFIED_SKILLS } from '../data/siteData';
+
+const totalTechCount = VERIFIED_SKILLS.reduce((sum, group) => sum + group.items.length, 0);
+const stackMeta = `${totalTechCount} Technologies · ${VERIFIED_SKILLS.length} Groups`;
 ---
 
 <BaseLayout
@@ -10,34 +13,51 @@ import { VERIFIED_SKILLS } from '../data/siteData';
   description="Technologies, frameworks and tools I use to learn, develop and build software."
 >
   <PageHeader
+    eyebrow="Stack"
+    meta={stackMeta}
     title="Tools behind my work."
     description="Technologies, frameworks and tools I use to learn, develop and build software."
   />
 
-  <div class="space-y-12" data-animate="stagger">
-    {VERIFIED_SKILLS.map((section) => (
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start pb-10 border-b border-[var(--color-border)] last:border-b-0" data-animate-item>
-        <div class="md:col-span-3">
-          <h2 class="text-base sm:text-lg font-medium text-[var(--color-primary)]">
-            {section.category}
-          </h2>
-          <p class="text-xs sm:text-[13px] text-[var(--color-secondary)] mt-1 font-mono">
+  <div class="divide-y divide-[var(--color-border)]" data-animate="stagger">
+    {VERIFIED_SKILLS.map((section, idx) => (
+      <section
+        class:list={[
+          'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start py-10 sm:py-12',
+          idx === 0 ? 'pt-2 sm:pt-4' : '',
+          idx === VERIFIED_SKILLS.length - 1 ? 'pb-4 sm:pb-6' : '',
+        ]}
+        data-animate-item
+      >
+        <!-- Left Category Summary -->
+        <div class="lg:col-span-4 space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono tabular-nums-ui text-xs font-medium text-[var(--color-accent)]">
+              0{idx + 1}
+            </span>
+            <h2 class="text-lg sm:text-xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
+              {section.category}
+            </h2>
+          </div>
+          <p class="font-mono tabular-nums-ui text-xs text-[var(--color-secondary)] pl-6 sm:pl-7">
             {section.items.length} technologies
           </p>
         </div>
-        <div class="md:col-span-9 flex flex-wrap gap-4 sm:gap-6" data-animate="stagger">
+
+        <!-- Right Horizontal Technology Matrix -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
           {section.items.map((skill) => (
-            <div class="flex flex-col items-center gap-2.5 group w-20 sm:w-22" data-animate-item>
-              <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] flex items-center justify-center p-3 group-hover:border-[var(--color-primary)]/40 transition-colors shadow-2xs">
+            <div class="group flex items-center gap-3.5 p-4 sm:p-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-border-strong)] hover:-translate-y-0.5 transition-all">
+              <div class="w-8 h-8 flex items-center justify-center shrink-0">
                 <TechIcon name={skill.name} />
               </div>
-              <span class="text-[13px] sm:text-sm text-center text-[var(--color-secondary)] group-hover:text-[var(--color-primary)] transition-colors leading-tight font-medium">
+              <span class="text-sm sm:text-[15px] font-medium text-[var(--color-primary)] leading-tight">
                 {skill.name}
               </span>
             </div>
           ))}
         </div>
-      </div>
+      </section>
     ))}
   </div>
 </BaseLayout>

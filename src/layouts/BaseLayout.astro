@@ -74,7 +74,7 @@ const pageTransition = {
 
     <ClientRouter />
 
-    <!-- Avoid theme flicker & layout-jump script (runs synchronously before body paint) -->
+    <!-- Avoid theme flicker (runs synchronously before body paint) -->
     <script is:inline>
       function applyTheme(targetDoc) {
         const doc = targetDoc || document;
@@ -93,16 +93,8 @@ const pageTransition = {
       }
       applyTheme();
 
-      // Establish motion-ready status synchronously before body parse to prevent FOUC / layout snaps
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('motion-ready');
-      }
-
       document.addEventListener('astro:before-swap', (ev) => {
         applyTheme(ev.newDocument);
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          ev.newDocument.documentElement.classList.add('motion-ready');
-        }
       });
       document.addEventListener('astro:after-swap', () => {
         applyTheme(document);
@@ -110,6 +102,7 @@ const pageTransition = {
     </script>
   </head>
   <body class="flex flex-col min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
+    <div id="scroll-progress" aria-hidden="true"></div>
     <Header transition:persist="main-header" />
     <main
       id="main-content"
@@ -123,10 +116,18 @@ const pageTransition = {
     <Footer transition:persist="main-footer" />
 
     <script>
-      import { initScrollAnimations } from '../scripts/scrollAnimations';
-      document.addEventListener('astro:page-load', () => {
-        initScrollAnimations();
-      });
+      import { initScrollAnimations, cleanupScrollAnimations } from '../scripts/scrollAnimations';
+
+      const w = window as typeof window & { __portfolioMotionListenersBound?: boolean };
+      if (!w.__portfolioMotionListenersBound) {
+        w.__portfolioMotionListenersBound = true;
+        document.addEventListener('astro:before-swap', () => {
+          cleanupScrollAnimations();
+        });
+        document.addEventListener('astro:page-load', () => {
+          initScrollAnimations();
+        });
+      }
     </script>
   </body>
 </html>

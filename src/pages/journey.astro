@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import { VERIFIED_EDUCATION } from '../data/siteData';
+
+const milestoneMeta = `${String(VERIFIED_EDUCATION.length).padStart(2, '0')} Milestones`;
 ---
 
 <BaseLayout
@@ -9,84 +11,130 @@ import { VERIFIED_EDUCATION } from '../data/siteData';
   description="My academic journey and key milestones."
 >
   <PageHeader
+    eyebrow="Journey"
+    meta={milestoneMeta}
     title="Journey"
     description="My academic journey and key milestones."
   />
 
-  <div class="relative pl-6 sm:pl-10 border-l border-[var(--color-border)] ml-3 sm:ml-4 space-y-12 sm:space-y-16" data-animate="stagger">
-    {VERIFIED_EDUCATION.map((item, index) => {
-      const isOngoing = item.status === 'Ongoing';
-      return (
-        <article class="relative group animate-fade-in" data-animate-item>
-          <!-- Timeline Node Indicator -->
-          <div
-            class:list={[
-              'absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full transition-transform duration-300 group-hover:scale-125',
-              isOngoing
-                ? 'bg-[var(--color-primary)] ring-4 ring-[var(--color-primary)]/20'
-                : 'bg-[var(--color-secondary)] ring-4 ring-[var(--bg-page)]'
-            ]}
-            aria-hidden="true"
-          />
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start pb-6">
+    <!-- Left Summary Column -->
+    <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+      <span class="block font-mono text-xs uppercase tracking-[0.12em] text-[var(--color-secondary)]">
+        Academic Timeline
+      </span>
+      <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-[1.68] max-w-[40ch]">
+        Chronological overview of educational milestones presented in reverse chronological order.
+      </p>
+      <div class="pt-1">
+        <a
+          href="/achievements"
+          class="link-underline arrow-shift arrow-shift-ne inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-primary)] py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded"
+        >
+          <span>View Full Journey Overview</span>
+          <span class="arrow-glyph text-xs" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </aside>
 
-          <!-- Milestone Content Card -->
-          <div class="space-y-3.5 max-w-2xl border border-[var(--color-border)] rounded-xl p-5 sm:p-6 bg-[var(--color-surface)] hover:border-[var(--color-primary)]/30 transition-colors shadow-2xs">
-            <!-- Stage Header & Period / Status -->
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px]">
-              <div class="flex items-center gap-2">
-                <span class="font-medium text-[var(--color-primary)] text-sm sm:text-base">
-                  {item.stage}
-                </span>
-                {item.tag && <span class="chip text-xs px-2.5 py-0.5">{item.tag}</span>}
-              </div>
+    <!-- Right Open Dual-Layer Vertical Timeline -->
+    <div class="lg:col-span-8">
+      <div class="relative pl-7 sm:pl-10 space-y-12" data-animate="stagger">
+        <!-- Base hairline rail (always visible even without JS or with reduced motion) -->
+        <div
+          class="absolute left-[5px] top-2 bottom-2 w-[1px] bg-[var(--color-border)]"
+          aria-hidden="true"
+        />
+        <!-- Scroll-drawn Signal Teal overlay track -->
+        <div
+          data-timeline-track
+          class="absolute left-[5px] top-2 bottom-2 w-[1px] bg-[var(--color-accent)] origin-top"
+          aria-hidden="true"
+        />
 
-              <div class="flex items-center gap-2 font-mono text-xs sm:text-[13px] text-[var(--color-secondary)]">
-                {item.period && <span>{item.period}</span>}
-                <span
-                  class:list={[
-                    'px-2 py-0.5 rounded-full border text-[11px]',
-                    isOngoing
-                      ? 'border-[var(--color-primary)] text-[var(--color-primary)] font-medium'
-                      : 'border-[var(--color-border)] text-[var(--color-secondary)]'
-                  ]}
-                >
-                  {item.status}
-                </span>
-              </div>
-            </div>
+        {VERIFIED_EDUCATION.map((item) => {
+          const isOngoing = item.status === 'Ongoing';
+          return (
+            <article
+              class="relative group pb-10 border-b border-[var(--color-border)] last:border-b-0 last:pb-0"
+              data-animate-item
+            >
+              <!-- Timeline Node Indicator -->
+              <div
+                class:list={[
+                  'absolute -left-[28px] sm:-left-[40px] top-1.5 w-[11px] h-[11px] rounded-full transition-transform duration-300 group-hover:scale-125',
+                  isOngoing
+                    ? 'bg-[var(--color-accent)] ring-4 ring-[var(--color-accent-soft)]'
+                    : 'bg-[var(--color-secondary)] ring-4 ring-[var(--bg-page)]',
+                ]}
+                aria-hidden="true"
+              />
 
-            <!-- Institution or Board Title -->
-            <div class="space-y-1 pt-1">
-              {item.institution && (
-                <h2 class="text-xl sm:text-[22px] font-normal tracking-tight text-[var(--color-primary)]">
-                  {item.institution}
-                </h2>
-              )}
-              {item.board && (
-                <h2 class="text-xl sm:text-[22px] font-normal tracking-tight text-[var(--color-primary)]">
-                  {item.board}
-                </h2>
-              )}
+              <div class="space-y-3 max-w-2xl">
+                <!-- Stage Header, Tag, Period & Status -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-[13px]">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-medium text-[var(--color-primary)] text-sm sm:text-base">
+                      {item.stage}
+                    </span>
+                    {item.tag && (
+                      <span class="chip text-xs px-2.5 py-0.5 border border-[var(--color-border)]/70 font-mono font-normal">
+                        {item.tag}
+                      </span>
+                    )}
+                  </div>
 
-              {item.degree && (
-                <p class="text-[15px] sm:text-base font-medium text-[var(--color-secondary)]">
-                  {item.degree}
+                  <div class="flex items-center gap-2.5 font-mono text-xs text-[var(--color-secondary)]">
+                    {item.period && (
+                      <span class="tabular-nums-ui">{item.period}</span>
+                    )}
+                    <span
+                      class:list={[
+                        'px-2.5 py-0.5 rounded-full text-[11px]',
+                        isOngoing
+                          ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-accent)]/30 font-medium'
+                          : 'border border-[var(--color-border)] text-[var(--color-secondary)]',
+                      ]}
+                    >
+                      {item.status}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Institution or Board Title -->
+                <div class="space-y-1">
+                  {item.institution && (
+                    <h2 class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
+                      {item.institution}
+                    </h2>
+                  )}
+                  {item.board && (
+                    <h2 class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
+                      {item.board}
+                    </h2>
+                  )}
+
+                  {item.degree && (
+                    <p class="text-[15px] sm:text-base font-medium text-[var(--color-secondary)]">
+                      {item.degree}
+                    </p>
+                  )}
+                  {item.location && (
+                    <p class="text-xs sm:text-[13px] text-[var(--color-secondary)]">
+                      {item.location}
+                    </p>
+                  )}
+                </div>
+
+                <!-- Description -->
+                <p class="text-[15px] sm:text-base text-[var(--color-secondary)] leading-[1.68]">
+                  {item.description}
                 </p>
-              )}
-              {item.location && (
-                <p class="text-xs sm:text-[13px] text-[var(--color-secondary)]">
-                  {item.location}
-                </p>
-              )}
-            </div>
-
-            <!-- Description -->
-            <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed pt-1">
-              {item.description}
-            </p>
-          </div>
-        </article>
-      );
-    })}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
   </div>
 </BaseLayout>

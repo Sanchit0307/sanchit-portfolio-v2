@@ -1,0 +1,61 @@
+---
+import RevealText from './RevealText.astro';
+
+interface Props {
+  index: string;
+  label: string;
+  title?: string;
+  titleLines?: string[];
+  href?: string;
+  linkLabel?: string;
+  class?: string;
+}
+
+const {
+  index,
+  label,
+  title,
+  titleLines,
+  href,
+  linkLabel,
+  class: className = '',
+} = Astro.props;
+---
+
+<div class:list={['space-y-4', className]}>
+  <div class="flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+    <div class="flex items-center gap-2.5">
+      <span class="font-mono text-[var(--color-accent)] tabular-nums-ui font-medium" aria-hidden="true">
+        {index}
+      </span>
+      <span class="font-sans font-medium text-[var(--color-primary)] text-sm sm:text-base tracking-tight">
+        {label}
+      </span>
+    </div>
+
+    {href && linkLabel && (
+      <a
+        href={href}
+        class="link-underline arrow-shift arrow-shift-ne text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-1 font-medium text-xs sm:text-sm py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded"
+      >
+        <span>{linkLabel}</span>
+        <span class="arrow-glyph text-xs" aria-hidden="true">↗</span>
+      </a>
+    )}
+  </div>
+
+  {(titleLines && titleLines.length > 0) ? (
+    <RevealText
+      tag="h2"
+      lines={titleLines}
+      class="text-headline-md text-[var(--color-primary)] max-w-3xl"
+    />
+  ) : title ? (
+    <RevealText
+      tag="h2"
+      class="text-headline-md text-[var(--color-primary)] max-w-3xl"
+    >
+      {title}
+    </RevealText>
+  ) : null}
+</div>

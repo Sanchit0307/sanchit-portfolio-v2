@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import ProjectCard from '../components/ui/ProjectCard.astro';
 import { VERIFIED_PROJECTS } from '../data/siteData';
+
+const projectCountLabel = `${String(VERIFIED_PROJECTS.length).padStart(2, '0')} Verified Projects`;
 ---
 
 <BaseLayout
@@ -10,17 +12,20 @@ import { VERIFIED_PROJECTS } from '../data/siteData';
   description="A collection of projects where I explore ideas, solve practical problems, and turn concepts into working applications."
 >
   <PageHeader
+    eyebrow="Projects"
+    meta={projectCountLabel}
     title="Things I've been building."
     description="A collection of projects where I explore ideas, solve practical problems, and turn concepts into working applications."
   />
 
-  <div class="space-y-10 sm:space-y-12" data-animate="stagger">
+  <div data-animate="stagger">
     {VERIFIED_PROJECTS.map((project, index) => (
       <div data-animate-item>
         <ProjectCard
           project={project}
           priority={index === 0}
-          class={`stagger-${index + 1}`}
+          variant="editorial"
+          reverse={index % 2 === 1}
         />
       </div>
     ))}

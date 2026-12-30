@@ -8,20 +8,22 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 <header
   id="main-header"
   transition:persist="main-header"
-  class="sticky top-0 z-50 w-full border-b border-[var(--color-border)] bg-[var(--bg-page)]/85 backdrop-blur-md transition-colors"
+  class="sticky top-0 z-50 w-full border-b border-[var(--color-border)] bg-[var(--bg-page)]/85 backdrop-blur-md"
 >
-  <div class="max-w-[1340px] mx-auto px-6 sm:px-8 lg:px-12 h-16 sm:h-20 grid grid-cols-2 md:grid-cols-3 items-center">
-    <!-- Left Section: Avatar Logo -->
+  <div class="header-inner max-w-[1340px] mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+    <!-- Left Section: Circular Profile Avatar -->
     <div class="flex items-center justify-start">
       <a
         href="/"
-        class="group inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] rounded-full transition-opacity hover:opacity-85"
-        aria-label="Sanchit Marwah - Homepage"
+        class="group inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded-full transition-opacity hover:opacity-85"
+        aria-label={`${PERSONAL_INFO.name} - Homepage`}
       >
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[var(--color-border)] bg-[var(--color-muted)] shadow-2xs shrink-0 transition-transform duration-200 group-hover:scale-105">
+        <div class="header-avatar w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[var(--color-border)] bg-[var(--color-muted)] shrink-0">
           <img
             src="/images/portrait.jpg"
-            alt="Sanchit Marwah"
+            alt={PERSONAL_INFO.name}
+            width="40"
+            height="40"
             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
             loading="eager"
             decoding="async"
@@ -30,13 +32,13 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
       </a>
     </div>
 
-    <!-- Centre Section: Navigation Links in one horizontal row -->
-    <nav class="hidden md:flex items-center justify-center gap-6 lg:gap-8" aria-label="Main Navigation">
+    <!-- Centre Section: Six Primary Navigation Links -->
+    <nav class="hidden md:flex items-center justify-center h-full gap-6 lg:gap-8 xl:gap-9" aria-label="Main Navigation">
       {NAV_ITEMS.map((item) => {
         const isExact = pathname === item.href;
         const isPrefix = item.href !== '/' && pathname.startsWith(item.href);
-        const isDashboardMatch = (item.href === '/github' && (pathname === '/github' || pathname === '/dashboard'));
-        const isJourneyMatch = (item.href === '/achievements' && (pathname === '/achievements' || pathname === '/journey'));
+        const isDashboardMatch = item.href === '/github' && (pathname === '/github' || pathname === '/dashboard');
+        const isJourneyMatch = item.href === '/achievements' && (pathname === '/achievements' || pathname === '/journey');
         const isActive = isExact || isPrefix || isDashboardMatch || isJourneyMatch;
 
         return (
@@ -44,7 +46,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
             href={item.href}
             data-href={item.href}
             class:list={[
-              'nav-link text-sm lg:text-[15px] transition-colors py-1.5 relative focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] rounded',
+              'nav-link relative h-full inline-flex items-center text-sm lg:text-[15px] whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded-sm',
               isActive
                 ? 'font-medium text-[var(--color-primary)]'
                 : 'text-[var(--color-secondary)] hover:text-[var(--color-primary)]'
@@ -54,7 +56,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
             <span>{item.label}</span>
             <span
               class:list={[
-                'nav-indicator absolute -bottom-[21px] sm:-bottom-[29px] left-0 right-0 h-[2px] bg-[var(--color-primary)] rounded-full transition-all duration-250 ease-out pointer-events-none origin-center',
+                'nav-indicator absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--color-accent)] rounded-full pointer-events-none origin-center',
                 isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-50'
               ]}
               aria-hidden="true"
@@ -64,15 +66,14 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
       })}
     </nav>
 
-    <!-- Right Section: Utility Controls -->
+    <!-- Right Section: Theme Toggle & Mobile Menu Button -->
     <div class="flex items-center justify-end gap-2.5 sm:gap-3">
       <ThemeToggle client:load />
 
-      <!-- Mobile Menu Button -->
       <button
         id="mobile-menu-btn"
         type="button"
-        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] cursor-pointer"
+        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-border-strong)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] cursor-pointer"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -85,6 +86,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
+          aria-hidden="true"
         >
           <line x1="4" x2="20" y1="12" y2="12"></line>
           <line x1="4" x2="20" y1="6" y2="6"></line>
@@ -98,6 +100,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
+          aria-hidden="true"
         >
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -109,14 +112,14 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
   <!-- Mobile Dropdown Navigation -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-4 shadow-md"
+    class="hidden md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-4 shadow-sm"
   >
-    <nav class="flex flex-col gap-1.5" aria-label="Mobile Navigation">
+    <nav class="flex flex-col gap-1" aria-label="Mobile Navigation">
       {NAV_ITEMS.map((item) => {
         const isExact = pathname === item.href;
         const isPrefix = item.href !== '/' && pathname.startsWith(item.href);
-        const isDashboardMatch = (item.href === '/github' && (pathname === '/github' || pathname === '/dashboard'));
-        const isJourneyMatch = (item.href === '/achievements' && (pathname === '/achievements' || pathname === '/journey'));
+        const isDashboardMatch = item.href === '/github' && (pathname === '/github' || pathname === '/dashboard');
+        const isJourneyMatch = item.href === '/achievements' && (pathname === '/achievements' || pathname === '/journey');
         const isActive = isExact || isPrefix || isDashboardMatch || isJourneyMatch;
 
         return (
@@ -124,10 +127,10 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
             href={item.href}
             data-href={item.href}
             class:list={[
-              'mobile-nav-link text-sm py-2 px-3 rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]',
+              'mobile-nav-link text-sm py-2.5 px-3.5 rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]',
               isActive
-                ? 'font-medium text-[var(--color-primary)] bg-[var(--color-muted)]'
-                : 'text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-muted)]/50'
+                ? 'font-medium text-[var(--color-primary)] bg-[var(--color-accent-soft)]'
+                : 'text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-muted)]'
             ]}
             aria-current={isActive ? 'page' : undefined}
           >
@@ -140,90 +143,115 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 </header>
 
 <script>
+  function matchesRoute(rawPath: string, href: string): boolean {
+    const isExact = rawPath === href;
+    const isPrefix = href !== '/' && rawPath.startsWith(href);
+    const isDashboardMatch = href === '/github' && (rawPath === '/github' || rawPath === '/dashboard');
+    const isJourneyMatch = href === '/achievements' && (rawPath === '/achievements' || rawPath === '/journey');
+    return isExact || isPrefix || isDashboardMatch || isJourneyMatch;
+  }
+
   function updateNav() {
     const rawPath = window.location.pathname.replace(/\/$/, '') || '/';
 
-    // Update Desktop Nav
     document.querySelectorAll<HTMLAnchorElement>('#main-header .nav-link').forEach((link) => {
       const href = (link.getAttribute('data-href') || link.getAttribute('href') || '').replace(/\/$/, '') || '/';
-      const isExact = rawPath === href;
-      const isPrefix = href !== '/' && rawPath.startsWith(href);
-      const isDashboardMatch = (href === '/github' && (rawPath === '/github' || rawPath === '/dashboard'));
-      const isJourneyMatch = (href === '/achievements' && (rawPath === '/achievements' || rawPath === '/journey'));
-      const isActive = isExact || isPrefix || isDashboardMatch || isJourneyMatch;
+      const isActive = matchesRoute(rawPath, href);
+      const ind = link.querySelector('.nav-indicator');
 
       if (isActive) {
         link.classList.add('font-medium', 'text-[var(--color-primary)]');
         link.classList.remove('text-[var(--color-secondary)]');
         link.setAttribute('aria-current', 'page');
-        const ind = link.querySelector('.nav-indicator');
-        if (ind) {
-          ind.classList.remove('opacity-0', 'scale-x-50');
-          ind.classList.add('opacity-100', 'scale-x-100');
-        }
+        ind?.classList.remove('opacity-0', 'scale-x-50');
+        ind?.classList.add('opacity-100', 'scale-x-100');
       } else {
         link.classList.remove('font-medium', 'text-[var(--color-primary)]');
         link.classList.add('text-[var(--color-secondary)]');
         link.removeAttribute('aria-current');
-        const ind = link.querySelector('.nav-indicator');
-        if (ind) {
-          ind.classList.remove('opacity-100', 'scale-x-100');
-          ind.classList.add('opacity-0', 'scale-x-50');
-        }
+        ind?.classList.remove('opacity-100', 'scale-x-100');
+        ind?.classList.add('opacity-0', 'scale-x-50');
       }
     });
 
-    // Update Mobile Nav
     document.querySelectorAll<HTMLAnchorElement>('#main-header .mobile-nav-link').forEach((link) => {
       const href = (link.getAttribute('data-href') || link.getAttribute('href') || '').replace(/\/$/, '') || '/';
-      const isExact = rawPath === href;
-      const isPrefix = href !== '/' && rawPath.startsWith(href);
-      const isDashboardMatch = (href === '/github' && (rawPath === '/github' || rawPath === '/dashboard'));
-      const isJourneyMatch = (href === '/achievements' && (rawPath === '/achievements' || rawPath === '/journey'));
-      const isActive = isExact || isPrefix || isDashboardMatch || isJourneyMatch;
+      const isActive = matchesRoute(rawPath, href);
 
       if (isActive) {
-        link.classList.add('font-medium', 'text-[var(--color-primary)]', 'bg-[var(--color-muted)]');
+        link.classList.add('font-medium', 'text-[var(--color-primary)]', 'bg-[var(--color-accent-soft)]');
         link.classList.remove('text-[var(--color-secondary)]');
         link.setAttribute('aria-current', 'page');
       } else {
-        link.classList.remove('font-medium', 'text-[var(--color-primary)]', 'bg-[var(--color-muted)]');
+        link.classList.remove('font-medium', 'text-[var(--color-primary)]', 'bg-[var(--color-accent-soft)]');
         link.classList.add('text-[var(--color-secondary)]');
         link.removeAttribute('aria-current');
       }
     });
   }
 
-  function setupHeader() {
+  function setMobileMenuOpen(open: boolean, returnFocus = false) {
     const menuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const openIcon = menuBtn?.querySelector('.menu-open-icon');
     const closeIcon = menuBtn?.querySelector('.menu-close-icon');
+    if (!menuBtn || !mobileMenu || !openIcon || !closeIcon) return;
 
-    if (menuBtn && mobileMenu && openIcon && closeIcon) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    mobileMenu.classList.toggle('hidden', !open);
+    openIcon.classList.toggle('hidden', open);
+    closeIcon.classList.toggle('hidden', !open);
+
+    if (!open && returnFocus) {
+      menuBtn.focus();
+    }
+  }
+
+  function setupHeader() {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (menuBtn && mobileMenu) {
       menuBtn.onclick = () => {
         const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
-        menuBtn.setAttribute('aria-expanded', String(!isExpanded));
-        mobileMenu.classList.toggle('hidden');
-        openIcon.classList.toggle('hidden');
-        closeIcon.classList.toggle('hidden');
+        setMobileMenuOpen(!isExpanded);
       };
 
-      // Close menu when a link is clicked
       mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.onclick = () => {
-          menuBtn.setAttribute('aria-expanded', 'false');
-          mobileMenu.classList.add('hidden');
-          openIcon.classList.remove('hidden');
-          closeIcon.classList.add('hidden');
-        };
+        link.onclick = () => setMobileMenuOpen(false);
       });
     }
 
     updateNav();
   }
 
+  const win = window as typeof window & { __portfolioHeaderListenersBound?: boolean };
+  if (!win.__portfolioHeaderListenersBound) {
+    win.__portfolioHeaderListenersBound = true;
+
+    document.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      if (menuBtn?.getAttribute('aria-expanded') === 'true') {
+        setMobileMenuOpen(false, true);
+      }
+    });
+
+    document.addEventListener('click', (e: MouseEvent) => {
+      const header = document.getElementById('main-header');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      if (!header || !menuBtn || menuBtn.getAttribute('aria-expanded') !== 'true') return;
+      if (e.target instanceof Node && !header.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('astro:before-swap', () => {
+      setMobileMenuOpen(false);
+    });
+    document.addEventListener('astro:after-swap', updateNav);
+    document.addEventListener('astro:page-load', setupHeader);
+  }
+
   setupHeader();
-  document.addEventListener('astro:page-load', setupHeader);
-  document.addEventListener('astro:after-swap', updateNav);
 </script>
