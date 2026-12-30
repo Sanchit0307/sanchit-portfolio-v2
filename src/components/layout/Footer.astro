@@ -1,44 +1,118 @@
 ---
 import { PERSONAL_INFO } from '../../data/siteData';
 
-const currentYear = new Date().getFullYear();
+const gmailParams = new URLSearchParams({
+  view: 'cm',
+  fs: '1',
+  to: PERSONAL_INFO.email,
+  su: 'General Enquiry',
+  body: 'Hello Sanchit,',
+});
+const directGmailUrl = `https://mail.google.com/mail/?${gmailParams.toString()}`;
 ---
 
 <footer
   id="main-footer"
   transition:persist="main-footer"
-  class="w-full border-t border-[var(--color-border)] mt-auto py-10 sm:py-12 bg-[var(--bg-page)] transition-colors"
+  class="w-full mt-auto bg-[var(--color-footer-bg)] text-[var(--color-footer-text)] border-t border-[var(--color-footer-border)] overflow-x-clip"
 >
-  <div class="max-w-[1340px] mx-auto px-6 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[var(--color-secondary)]">
-    <!-- Identity -->
-    <div class="flex items-center justify-center md:justify-start">
-      <span class="font-medium text-[var(--color-primary)] text-sm">{PERSONAL_INFO.name}</span>
+  <div class="max-w-[1340px] mx-auto px-6 sm:px-8 lg:px-12 pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-12 space-y-12 sm:space-y-14">
+    <!-- Tier 1: Closing Contact Call-to-Action & Back to top -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div class="space-y-3 max-w-xl">
+        <span class="block font-mono text-xs tracking-[0.12em] uppercase text-[var(--color-footer-muted)]">
+          Get in touch
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-medium tracking-[-0.03em] leading-[1.15] text-[var(--color-footer-text)]">
+          Let's build something meaningful.
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="/contact"
+          class="btn-footer-primary arrow-shift arrow-shift-ne"
+        >
+          <span>Get in touch</span>
+          <span class="arrow-glyph text-xs" aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          id="back-to-top-btn"
+          type="button"
+          class="btn-footer-secondary arrow-shift arrow-shift-up"
+          aria-label="Scroll back to top"
+        >
+          <span>Back to top</span>
+          <span class="arrow-glyph text-xs" aria-hidden="true">↑</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Links -->
-    <div class="flex items-center gap-6 text-xs">
-      <a
-        href={PERSONAL_INFO.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-[var(--color-primary)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] rounded py-1"
-      >
-        GitHub
-      </a>
-      <a
-        href={PERSONAL_INFO.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:text-[var(--color-primary)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] rounded py-1"
-      >
-        LinkedIn
-      </a>
-      <a
-        href={`mailto:${PERSONAL_INFO.email}`}
-        class="hover:text-[var(--color-primary)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] rounded py-1"
-      >
-        Email
-      </a>
+    <!-- Tier 2: Coordinate Bar (Identity & Verified External Links) -->
+    <div class="pt-8 border-t border-[var(--color-footer-border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 text-sm">
+      <span class="font-medium text-[var(--color-footer-text)] tracking-tight">
+        {PERSONAL_INFO.name}
+      </span>
+
+      <nav class="flex flex-wrap items-center gap-6 text-xs sm:text-sm text-[var(--color-footer-muted)]" aria-label="Footer Links">
+        <a
+          href={PERSONAL_INFO.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-underline arrow-shift arrow-shift-ne inline-flex items-center gap-1 hover:text-[var(--color-footer-text)] transition-colors py-1"
+        >
+          <span>GitHub</span>
+          <span class="arrow-glyph text-[11px]" aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={PERSONAL_INFO.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-underline arrow-shift arrow-shift-ne inline-flex items-center gap-1 hover:text-[var(--color-footer-text)] transition-colors py-1"
+        >
+          <span>LinkedIn</span>
+          <span class="arrow-glyph text-[11px]" aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={directGmailUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-underline arrow-shift arrow-shift-ne inline-flex items-center gap-1 hover:text-[var(--color-footer-text)] transition-colors py-1"
+          title="Open Gmail compose in a new tab"
+        >
+          <span>Email</span>
+          <span class="arrow-glyph text-[11px]" aria-hidden="true">↗</span>
+        </a>
+      </nav>
     </div>
   </div>
+
+  <!-- Tier 3: Subtle Oversized Signature Wordmark -->
+  <div class="footer-wordmark-wrap w-full px-2 sm:px-4" aria-hidden="true">
+    <span class="footer-wordmark">{PERSONAL_INFO.name}</span>
+  </div>
 </footer>
+
+<script>
+  function setupFooter() {
+    const btn = document.getElementById('back-to-top-btn');
+    if (!btn) return;
+
+    btn.onclick = () => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      });
+    };
+  }
+
+  const win = window as typeof window & { __portfolioFooterListenersBound?: boolean };
+  if (!win.__portfolioFooterListenersBound) {
+    win.__portfolioFooterListenersBound = true;
+    document.addEventListener('astro:page-load', setupFooter);
+  }
+
+  setupFooter();
+</script>

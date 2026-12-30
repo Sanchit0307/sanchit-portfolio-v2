@@ -232,16 +232,30 @@ export default function GithubDashboard() {
 
   if (loading) {
     return (
-      <div className="space-y-8 animate-pulse">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="space-y-12 sm:space-y-14 animate-pulse" aria-busy="true" aria-label="Loading GitHub dashboard">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-[var(--color-border)] pb-10 sm:pb-12 border-b border-[var(--color-border)]">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)]" />
+            <div key={i} className="lg:px-8 lg:first:pl-0 lg:last:pr-0 space-y-3">
+              <div className="h-3 w-28 rounded bg-[var(--color-muted)]" />
+              <div className="h-10 w-16 rounded bg-[var(--color-muted)]" />
+            </div>
           ))}
         </div>
-        <div className="h-64 rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)]" />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="space-y-4">
+          <div className="h-6 w-64 rounded bg-[var(--color-muted)]" />
+          <div className="h-56 rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)]" />
+        </div>
+        <div className="space-y-4 pt-8 border-t border-[var(--color-border)]">
+          <div className="h-5 w-48 rounded bg-[var(--color-muted)]" />
+          <div className="h-2.5 w-full rounded-full bg-[var(--color-muted)]" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 pt-8 border-t border-[var(--color-border)]">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="h-40 rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)]" />
+            <div key={i} className="pt-5 border-t border-[var(--color-border)] space-y-3">
+              <div className="h-4 w-36 rounded bg-[var(--color-muted)]" />
+              <div className="h-10 w-full rounded bg-[var(--color-muted)]" />
+              <div className="h-3 w-2/3 rounded bg-[var(--color-muted)]" />
+            </div>
           ))}
         </div>
       </div>
@@ -250,23 +264,23 @@ export default function GithubDashboard() {
 
   if (error) {
     return (
-      <div className="p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] space-y-4 max-w-2xl">
+      <div className="p-6 sm:p-8 rounded-2xl border border-[var(--color-border)] border-l-2 border-l-amber-500 bg-[var(--color-surface)] space-y-4 max-w-2xl">
         <div className="flex items-center gap-2 text-sm font-medium text-[var(--color-primary)]">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <span className="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
           <span>GitHub API Notice</span>
         </div>
-        <p className="text-sm text-[var(--color-secondary)] leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-[var(--color-secondary)] leading-[1.65]">
           {error}
         </p>
-        <div className="pt-2">
+        <div className="pt-1">
           <a
             href="https://github.com/Sanchit0307"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary text-xs"
+            className="btn-primary arrow-shift arrow-shift-ne text-xs"
           >
             <span>View Profile Directly on GitHub</span>
-            <span>↗</span>
+            <span className="arrow-glyph" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -274,34 +288,42 @@ export default function GithubDashboard() {
   }
 
   return (
-    <div className="space-y-12 sm:space-y-16 animate-fade-in">
-      {/* Section A: Overview Metrics */}
-      <section className="space-y-4" data-animate="stagger">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div data-animate-item className="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs hover:border-[var(--color-primary)]/30 transition-colors">
-            <span className="text-xs sm:text-[13px] text-[var(--color-secondary)] font-mono block">Public Repositories</span>
-            <span className="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--color-primary)] mt-1.5 block">
+    <div className="animate-fade-in">
+      {/* Section A: Overview Repository Statistics (Open architectural hairline strip) */}
+      <section className="pb-10 sm:pb-12 border-b border-[var(--color-border)]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 lg:gap-0 lg:divide-x lg:divide-[var(--color-border)]">
+          <div className="lg:pr-8">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.1em] text-[var(--color-secondary)] block">
+              Public Repositories
+            </span>
+            <span className="tabular-nums-ui text-4xl sm:text-5xl font-medium tracking-[-0.035em] text-[var(--color-primary)] mt-2 block leading-none">
               {profile?.public_repos ?? repos.length}
             </span>
           </div>
 
-          <div data-animate-item className="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs hover:border-[var(--color-primary)]/30 transition-colors">
-            <span className="text-xs sm:text-[13px] text-[var(--color-secondary)] font-mono block">Total Stars</span>
-            <span className="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--color-primary)] mt-1.5 block">
+          <div className="lg:px-8">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.1em] text-[var(--color-secondary)] block">
+              Total Stars
+            </span>
+            <span className="tabular-nums-ui text-4xl sm:text-5xl font-medium tracking-[-0.035em] text-[var(--color-primary)] mt-2 block leading-none">
               {totalStars}
             </span>
           </div>
 
-          <div data-animate-item className="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs hover:border-[var(--color-primary)]/30 transition-colors">
-            <span className="text-xs sm:text-[13px] text-[var(--color-secondary)] font-mono block">Total Forks</span>
-            <span className="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--color-primary)] mt-1.5 block">
+          <div className="lg:px-8">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.1em] text-[var(--color-secondary)] block">
+              Total Forks
+            </span>
+            <span className="tabular-nums-ui text-4xl sm:text-5xl font-medium tracking-[-0.035em] text-[var(--color-primary)] mt-2 block leading-none">
               {totalForks}
             </span>
           </div>
 
-          <div data-animate-item className="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs hover:border-[var(--color-primary)]/30 transition-colors">
-            <span className="text-xs sm:text-[13px] text-[var(--color-secondary)] font-mono block">Languages Used</span>
-            <span className="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--color-primary)] mt-1.5 block">
+          <div className="lg:pl-8">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.1em] text-[var(--color-secondary)] block">
+              Languages Used
+            </span>
+            <span className="tabular-nums-ui text-4xl sm:text-5xl font-medium tracking-[-0.035em] text-[var(--color-primary)] mt-2 block leading-none">
               {languages.length}
             </span>
           </div>
@@ -309,18 +331,28 @@ export default function GithubDashboard() {
       </section>
 
       {/* Section B: Genuine GitHub Contribution Heatmap */}
-      <section data-animate="fade-up" className="p-6 sm:p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--color-border)]">
-          <div className="space-y-1">
-            <h2 className="text-lg sm:text-xl font-normal tracking-tight text-[var(--color-primary)] flex items-center gap-2">
-              <span>Contribution Activity</span>
+      <section className="py-12 sm:py-16 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+              <span className="font-mono tabular-nums-ui font-medium text-[var(--color-accent)]" aria-hidden="true">
+                / 01
+              </span>
+              <span className="font-sans font-medium text-[var(--color-primary)] tracking-tight">
+                Contribution Activity
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[var(--color-primary)] leading-tight">
+                Contribution Calendar
+              </h2>
               {calendar && (
-                <span className="chip text-xs font-mono px-2.5 py-0.5">
+                <span className="tabular-nums-ui text-xs font-mono font-medium px-3 py-1 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-accent)]/30">
                   {calendar.totalContributions} contributions in the last 12 months
                 </span>
               )}
-            </h2>
-            <p className="text-xs sm:text-[13px] text-[var(--color-secondary)]">
+            </div>
+            <p className="text-sm text-[var(--color-secondary)]">
               Refreshed periodically via official GitHub GraphQL API.
             </p>
           </div>
@@ -329,20 +361,20 @@ export default function GithubDashboard() {
             href="https://github.com/Sanchit0307"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary text-xs sm:text-sm shrink-0 self-start sm:self-auto"
+            className="btn-secondary arrow-shift arrow-shift-ne text-xs sm:text-sm shrink-0 self-start sm:self-auto"
           >
             <span>GitHub Profile</span>
-            <span className="text-xs">↗</span>
+            <span className="arrow-glyph text-xs" aria-hidden="true">↗</span>
           </a>
         </div>
 
         {contributionsConfigured && calendar ? (
-          <div className="space-y-4">
+          <div className="p-5 sm:p-7 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] space-y-4">
             {/* Heatmap Tooltip readout */}
-            <div className="h-5 text-xs font-mono text-[var(--color-secondary)] flex items-center justify-between">
-              <span>
+            <div className="min-h-5 text-xs font-mono text-[var(--color-secondary)] flex flex-wrap items-center justify-between gap-2">
+              <span className="tabular-nums-ui">
                 {hoveredDay ? (
-                  <strong className="text-[var(--color-primary)]">
+                  <strong className="text-[var(--color-primary)] font-medium">
                     {hoveredDay.count} contribution{hoveredDay.count === 1 ? '' : 's'} on {formatDate(hoveredDay.date)}
                   </strong>
                 ) : (
@@ -351,7 +383,7 @@ export default function GithubDashboard() {
               </span>
 
               {/* Legend */}
-              <div className="hidden sm:flex items-center gap-1.5 text-[11px]">
+              <div className="flex items-center gap-1.5 text-[11px] shrink-0">
                 <span>Less</span>
                 <span className="w-3 h-3 rounded-[2px] bg-[#ebedf0] dark:bg-[#161b22] border border-[var(--color-border)]/50" />
                 <span className="w-3 h-3 rounded-[2px] bg-[#9be9a8] dark:bg-[#0e4429]" />
@@ -362,11 +394,11 @@ export default function GithubDashboard() {
               </div>
             </div>
 
-            {/* Scrollable Heatmap Grid */}
-            <div className="overflow-x-auto pb-3 pt-1">
+            {/* Scrollable Heatmap Grid (scrolls strictly inside its own container) */}
+            <div className="overflow-x-auto pb-2 pt-1 max-w-full">
               <div className="min-w-[760px] select-none">
                 {/* Month labels */}
-                <div className="flex text-[11px] font-mono text-[var(--color-secondary)] pl-8 mb-1.5 gap-[12px]">
+                <div className="flex text-[11px] font-mono text-[var(--color-secondary)] pl-11 mb-1.5 gap-[12px]">
                   {calendar.months.map((m, idx) => (
                     <span key={idx} style={{ width: `${Math.max(m.totalWeeks * 14, 28)}px` }} className="truncate">
                       {m.name}
@@ -377,7 +409,7 @@ export default function GithubDashboard() {
                 {/* Day Grid with Weekday Labels */}
                 <div className="flex gap-1 items-start">
                   {/* Weekday indicators (Mon, Wed, Fri) aligned 1:1 with grid rows */}
-                  <div className="flex flex-col gap-[3.5px] pr-2 text-[10px] font-mono text-[var(--color-secondary)]/70 text-right w-6 shrink-0 select-none">
+                  <div className="flex flex-col gap-[3.5px] pr-2 text-[10px] font-mono text-[var(--color-secondary)]/70 text-right w-9 shrink-0 select-none">
                     <span className="w-full h-3 sm:h-3.5 invisible" aria-hidden="true">Sun</span>
                     <span className="w-full h-3 sm:h-3.5 flex items-center justify-end">Mon</span>
                     <span className="w-full h-3 sm:h-3.5 invisible" aria-hidden="true">Tue</span>
@@ -422,9 +454,9 @@ export default function GithubDashboard() {
           </div>
         ) : (
           /* Clear Setup Instructions if no token configured */
-          <div className="p-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-muted)] space-y-4">
+          <div className="p-6 sm:p-7 rounded-2xl border border-[var(--color-border)] border-l-2 border-l-[var(--color-accent)] bg-[var(--color-surface)] space-y-4">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--color-primary)]">
-              <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span className="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
               <span>GitHub Contribution Graph — Server-Side Setup</span>
             </div>
             <p className="text-xs sm:text-sm text-[var(--color-secondary)] leading-relaxed max-w-3xl">
@@ -432,14 +464,14 @@ export default function GithubDashboard() {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono pt-1">
-              <div className="p-3.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] space-y-1.5">
+              <div className="p-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-muted)] space-y-1.5">
                 <span className="font-semibold text-[var(--color-primary)] block">Local Development (.env.local)</span>
                 <code className="text-[11px] block text-[var(--color-secondary)] select-all">
                   GITHUB_TOKEN=ghp_yourPersonalAccessToken
                 </code>
               </div>
 
-              <div className="p-3.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] space-y-1.5">
+              <div className="p-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-muted)] space-y-1.5">
                 <span className="font-semibold text-[var(--color-primary)] block">Production (Vercel)</span>
                 <span className="text-[11px] text-[var(--color-secondary)] block">
                   Project Settings &gt; Environment Variables &gt; Add GITHUB_TOKEN
@@ -447,15 +479,15 @@ export default function GithubDashboard() {
               </div>
             </div>
 
-            <div className="pt-2 flex items-center justify-between">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
               <a
                 href="https://github.com/Sanchit0307"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary text-xs"
+                className="btn-secondary arrow-shift arrow-shift-ne text-xs"
               >
                 <span>View Contribution Activity on GitHub</span>
-                <span className="text-[10px]">↗</span>
+                <span className="arrow-glyph text-[10px]" aria-hidden="true">↗</span>
               </a>
               <span className="text-[11px] text-[var(--color-secondary)] font-mono">
                 No simulated data substituted
@@ -465,20 +497,30 @@ export default function GithubDashboard() {
         )}
       </section>
 
-      {/* Section C: Language Distribution */}
+      {/* Section C: Language Distribution (Open editorial breakdown row) */}
       {languages.length > 0 && (
-        <section data-animate="fade-up" className="space-y-5 p-6 sm:p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg sm:text-xl font-normal tracking-tight text-[var(--color-primary)]">
-              Language Distribution
-            </h2>
-            <span className="text-xs sm:text-[13px] font-mono text-[var(--color-secondary)]">
+        <section className="py-10 sm:py-12 border-t border-[var(--color-border)] space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+                <span className="font-mono tabular-nums-ui font-medium text-[var(--color-accent)]" aria-hidden="true">
+                  / 02
+                </span>
+                <span className="font-sans font-medium text-[var(--color-primary)] tracking-tight">
+                  Language Distribution
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.025em] text-[var(--color-primary)]">
+                Primary Languages
+              </h2>
+            </div>
+            <span className="text-xs font-mono text-[var(--color-secondary)]">
               Based on active public repositories
             </span>
           </div>
 
           {/* Stacked Bar */}
-          <div className="w-full h-3 rounded-full overflow-hidden flex bg-[var(--color-muted)]">
+          <div className="w-full h-2.5 rounded-full overflow-hidden flex gap-[2px] bg-[var(--color-muted)]">
             {languages.map((l, i) => {
               const colors = ['#3178C6', '#F7DF1E', '#E34F26', '#3572A5', '#61DAFB', '#5FA04E'];
               const color = colors[i % colors.length];
@@ -493,16 +535,20 @@ export default function GithubDashboard() {
             })}
           </div>
 
-          {/* Legend */}
-          <div className="flex flex-wrap gap-5 pt-1 text-xs sm:text-[13px]">
+          {/* Tabular Legend */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-x-6 gap-y-3 pt-1 text-xs sm:text-sm">
             {languages.map((l, i) => {
               const colors = ['#3178C6', '#F7DF1E', '#E34F26', '#3572A5', '#61DAFB', '#5FA04E'];
               const color = colors[i % colors.length];
               return (
-                <div key={l.name} className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />
-                  <span className="text-[var(--color-primary)] font-medium">{l.name}</span>
-                  <span className="text-[var(--color-secondary)] font-mono text-xs">{l.percentage}%</span>
+                <div key={l.name} className="flex items-center justify-between sm:justify-start gap-2.5 py-1 border-b border-[var(--color-border)]/60 sm:border-b-0">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: color }} aria-hidden="true" />
+                    <span className="text-[var(--color-primary)] font-medium truncate">{l.name}</span>
+                  </div>
+                  <span className="tabular-nums-ui text-[var(--color-secondary)] font-mono text-xs shrink-0">
+                    {l.percentage}%
+                  </span>
                 </div>
               );
             })}
@@ -510,65 +556,77 @@ export default function GithubDashboard() {
         </section>
       )}
 
-      {/* Section D: Recently Updated Repositories (3 Columns on Desktop) */}
-      <section className="space-y-6" data-animate="stagger">
-        <div className="flex items-center justify-between pb-2 border-b border-[var(--color-border)]">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-normal tracking-tight text-[var(--color-primary)]">
+      {/* Section D: Featured Public Repositories (Full-bleed --bg-band, flush into dark Footer) */}
+      <section className="full-bleed-band border-t border-[var(--color-border)] pt-14 sm:pt-16 pb-20 sm:pb-24 -mb-10 sm:-mb-16 lg:-mb-20 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+              <span className="font-mono tabular-nums-ui font-medium text-[var(--color-accent)]" aria-hidden="true">
+                / 03
+              </span>
+              <span className="font-sans font-medium text-[var(--color-primary)] tracking-tight">
+                Repositories
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[var(--color-primary)]">
               Featured Public Repositories
             </h2>
-            <p className="text-xs sm:text-[13px] text-[var(--color-secondary)] mt-0.5">
+            <p className="text-sm text-[var(--color-secondary)]">
               Live repository metrics synchronized via GitHub API.
             </p>
           </div>
+
           <a
             href="https://github.com/Sanchit0307?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs sm:text-sm font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-1"
+            className="link-underline arrow-shift arrow-shift-ne text-xs sm:text-sm font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-1 py-0.5 self-start sm:self-auto"
           >
             <span>All Repositories</span>
-            <span>↗</span>
+            <span className="arrow-glyph text-xs" aria-hidden="true">↗</span>
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {repos.slice(0, 6).map((repo) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-10 gap-y-10">
+          {repos.slice(0, 6).map((repo, idx) => (
             <a
               key={repo.id}
               href={repo.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              data-animate-item
-              className="group block p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-primary)]/40 transition-all shadow-2xs flex flex-col justify-between"
+              className="group arrow-shift arrow-shift-ne pt-5 border-t border-[var(--color-border-strong)] hover:border-[var(--color-accent)] transition-colors flex flex-col justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded-sm"
             >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="text-base sm:text-[17px] font-medium text-[var(--color-primary)] group-hover:underline truncate">
-                    {repo.name}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono tabular-nums-ui text-xs font-medium text-[var(--color-accent)]">
+                    0{idx + 1}
                   </span>
-                  <span className="text-xs sm:text-sm text-[var(--color-secondary)] group-hover:text-[var(--color-primary)] transition-colors shrink-0">
+                  <span className="arrow-glyph text-xs sm:text-sm text-[var(--color-secondary)] group-hover:text-[var(--color-accent)] transition-colors shrink-0" aria-hidden="true">
                     ↗
                   </span>
                 </div>
 
-                <p className="text-sm sm:text-[15px] text-[var(--color-secondary)] mt-2.5 line-clamp-2 min-h-[2.5rem] leading-relaxed">
+                <h3 className="text-base sm:text-lg font-medium tracking-[-0.015em] text-[var(--color-primary)] group-hover:underline truncate">
+                  {repo.name}
+                </h3>
+
+                <p className="text-sm sm:text-[15px] text-[var(--color-secondary)] line-clamp-2 min-h-[2.75rem] leading-[1.6]">
                   {repo.description || 'Public GitHub repository by Sanchit Marwah.'}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between text-xs sm:text-[13px] text-[var(--color-secondary)] font-mono mt-5 pt-3.5 border-t border-[var(--color-border)]/60">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs text-[var(--color-secondary)] font-mono tabular-nums-ui mt-5 pt-3 border-t border-[var(--color-border)]/70">
                 <div className="flex items-center gap-3">
                   {repo.language && (
                     <span className="flex items-center gap-1.5 text-[var(--color-primary)]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
                       <span>{repo.language}</span>
                     </span>
                   )}
                   <span>★ {repo.stargazers_count}</span>
                   <span>⑂ {repo.forks_count}</span>
                 </div>
-                <span>
+                <span className="whitespace-nowrap">
                   Updated {new Date(repo.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                 </span>
               </div>

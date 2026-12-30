@@ -19,100 +19,181 @@ const directGmailUrl = `https://mail.google.com/mail/?${gmailParams.toString()}`
   description="Have an idea, an opportunity or something interesting to discuss? I'd love to hear from you."
 >
   <PageHeader
+    eyebrow="Contact"
     title="Let's connect and build something."
     description="Have an idea, an opportunity or something interesting to discuss? I'd love to hear from you."
   />
 
-  <div class="space-y-12">
-    <!-- Main Email Headline with Gmail Compose & Copy Fallback -->
-    <div data-animate="fade-up" class="flex flex-wrap items-center gap-4">
-      <a
-        href={directGmailUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[var(--color-primary)] hover:opacity-80 transition-opacity inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] rounded"
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-6">
+    <!-- Left Column: Direct Email (Gmail Compose) + Copy Fallback + Verified Links -->
+    <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-8" data-animate="fade-up">
+      <div class="space-y-4">
+        <span class="block font-mono text-xs uppercase tracking-[0.12em] text-[var(--color-secondary)]">
+          Direct Email
+        </span>
 
-      >
-        <span>{PERSONAL_INFO.email}</span>
-        <span class="text-xl sm:text-3xl text-[var(--color-secondary)] font-normal">↗</span>
-      </a>
+        <div class="space-y-4">
+          <a
+            id="direct-email-link"
+            href={directGmailUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-underline arrow-shift arrow-shift-ne text-xl sm:text-2xl xl:text-[1.65rem] font-medium tracking-[-0.025em] text-[var(--color-primary)] hover:opacity-85 transition-opacity inline-flex items-baseline gap-2 break-all sm:break-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded"
+            title="Open Gmail compose in a new tab"
+          >
+            <span id="direct-email-value">{PERSONAL_INFO.email}</span>
+            <span class="arrow-glyph text-base sm:text-lg text-[var(--color-secondary)] font-normal shrink-0" aria-hidden="true">↗</span>
+          </a>
 
-      <button
-        id="copy-email-btn"
-        type="button"
-        data-email={PERSONAL_INFO.email}
-        class="btn-secondary text-xs h-8 px-3 inline-flex items-center gap-1.5 cursor-pointer"
-        aria-label="Copy email address"
-      >
-        <span id="copy-email-text">Copy Email</span>
-      </button>
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email={PERSONAL_INFO.email}
+              class="btn-secondary text-xs h-8 px-3.5 inline-flex items-center gap-1.5 cursor-pointer"
+              aria-label="Copy email address"
+            >
+              <span id="copy-email-text">Copy Email</span>
+            </button>
+            <span id="copy-email-status" class="text-xs font-mono text-[var(--color-secondary)]" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Action Buttons Row -->
+      <div class="pt-6 border-t border-[var(--color-border)] space-y-4">
+        <span class="block font-mono text-xs uppercase tracking-[0.12em] text-[var(--color-secondary)]">
+          Elsewhere
+        </span>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href={PERSONAL_INFO.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary arrow-shift arrow-shift-ne"
+          >
+            <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>GitHub</span>
+            <span class="arrow-glyph text-xs" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href={PERSONAL_INFO.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary arrow-shift arrow-shift-ne"
+          >
+            <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
+            </svg>
+            <span>LinkedIn</span>
+            <span class="arrow-glyph text-xs" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href={PERSONAL_INFO.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary arrow-shift arrow-shift-down"
+          >
+            <span>Resume</span>
+            <span class="arrow-glyph text-xs" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
     </div>
 
-    <!-- Verified Action Buttons Row -->
-    <div class="flex flex-wrap items-center gap-4" data-animate="fade-up">
-      <a
-        href={PERSONAL_INFO.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-secondary"
-      >
-        <svg class="w-4 h-4 fill-current mr-1" viewBox="0 0 24 24">
-          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-        </svg>
-        <span>GitHub</span>
-        <span class="text-xs">↗</span>
-      </a>
-
-      <a
-        href={PERSONAL_INFO.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-secondary"
-      >
-        <svg class="w-4 h-4 fill-current mr-1" viewBox="0 0 24 24">
-          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
-        </svg>
-        <span>LinkedIn</span>
-        <span class="text-xs">↗</span>
-      </a>
-
-      <a
-        href={PERSONAL_INFO.resumeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-secondary"
-      >
-        <span>Resume</span>
-        <span class="text-xs">↓</span>
-      </a>
-    </div>
-
-    <!-- Interactive Contact Form -->
-    <div data-animate="fade-up">
+    <!-- Right Column: Preserved Interactive Contact Form -->
+    <div class="lg:col-span-7" data-animate="fade-up">
       <ContactForm client:load />
     </div>
   </div>
 
   <script>
+    function fallbackCopyText(text: string): boolean {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      } finally {
+        document.body.removeChild(textarea);
+      }
+      return ok;
+    }
+
     function setupCopyEmail() {
       const copyBtn = document.getElementById('copy-email-btn');
       const copyText = document.getElementById('copy-email-text');
+      const copyStatus = document.getElementById('copy-email-status');
+      const emailValueEl = document.getElementById('direct-email-value');
       if (!copyBtn || !copyText) return;
+
+      let resetTimer: number | null = null;
+      copyText.textContent = 'Copy Email';
+      if (copyStatus) copyStatus.textContent = '';
 
       copyBtn.onclick = async () => {
         const email = copyBtn.getAttribute('data-email') || 'Sanchitmarwah03@gmail.com';
-        try {
-          await navigator.clipboard.writeText(email);
+        let copied = false;
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(email);
+            copied = true;
+          } catch {
+            copied = fallbackCopyText(email);
+          }
+        } else {
+          copied = fallbackCopyText(email);
+        }
+
+        if (resetTimer !== null) window.clearTimeout(resetTimer);
+
+        if (copied) {
           copyText.textContent = '✓ Copied';
-          setTimeout(() => {
+          if (copyStatus) copyStatus.textContent = 'Copied to clipboard';
+          resetTimer = window.setTimeout(() => {
             copyText.textContent = 'Copy Email';
-          }, 2000);
-        } catch {
-          copyText.textContent = 'Email Copied';
+            if (copyStatus) copyStatus.textContent = '';
+          }, 2200);
+        } else {
+          // Honest fallback: select email text so visitor can copy manually
+          if (emailValueEl && window.getSelection) {
+            const range = document.createRange();
+            range.selectNodeContents(emailValueEl);
+            const sel = window.getSelection();
+            sel?.removeAllRanges();
+            sel?.addRange(range);
+          }
+          copyText.textContent = 'Copy manually';
+          if (copyStatus) copyStatus.textContent = 'Clipboard unavailable — email selected';
+          resetTimer = window.setTimeout(() => {
+            copyText.textContent = 'Copy Email';
+            if (copyStatus) copyStatus.textContent = '';
+          }, 3500);
         }
       };
     }
+
+    const win = window as typeof window & { __portfolioCopyEmailBound?: boolean };
+    if (!win.__portfolioCopyEmailBound) {
+      win.__portfolioCopyEmailBound = true;
+      document.addEventListener('astro:page-load', setupCopyEmail);
+    }
+
     setupCopyEmail();
-    document.addEventListener('astro:page-load', setupCopyEmail);
   </script>
 </BaseLayout>

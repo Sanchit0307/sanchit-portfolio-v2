@@ -3,85 +3,147 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ui/ProjectCard.astro';
 import TechIcon from '../components/ui/TechIcon.astro';
 import ContactForm from '../components/ui/ContactForm';
+import RevealText from '../components/ui/RevealText.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
 import {
   PERSONAL_INFO,
   VERIFIED_PROJECTS,
   VERIFIED_SKILLS,
   VERIFIED_EDUCATION,
 } from '../data/siteData';
+
+const gmailParams = new URLSearchParams({
+  view: 'cm',
+  fs: '1',
+  to: PERSONAL_INFO.email,
+  su: 'General Enquiry',
+  body: 'Hello Sanchit,',
+});
+const directGmailUrl = `https://mail.google.com/mail/?${gmailParams.toString()}`;
+
+const FOCUS_AREAS = [
+  {
+    num: '01',
+    title: 'Modern Web Development:',
+    description: 'Component-driven architectures, responsive layout systems, and accessible interfaces.',
+  },
+  {
+    num: '02',
+    title: 'Full-Stack Architecture:',
+    description: 'Connecting reactive frontends with REST/GraphQL APIs, relational data stores, and serverless backends.',
+  },
+  {
+    num: '03',
+    title: 'Data Structures & Algorithms:',
+    description: 'Strengthening disciplined problem-solving and algorithmic complexity analysis in foundational languages.',
+  },
+  {
+    num: '04',
+    title: 'Open-Source & Collaboration:',
+    description: 'Learning from public codebases, version control workflows with Git, and community peer review.',
+  },
+  {
+    num: '05',
+    title: 'Software Engineering Rigor:',
+    description: 'Modular structure, meaningful documentation, and thoughtful error handling.',
+  },
+] as const;
 ---
 
 <BaseLayout>
-  <div class="space-y-24 sm:space-y-32">
-    <!-- 1. HERO SECTION -->
-    <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-      <div class="lg:col-span-7 xl:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6">
-        <!-- 1. Eyebrow text -->
-        <div data-hero-animate>
-          <span class="text-xs sm:text-sm font-mono tracking-widest uppercase text-[var(--color-secondary)] font-medium block">
+  <div>
+    <!-- 1. HERO SECTION (Open --bg-page Canvas) -->
+    <section
+      id="hero"
+      class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center pt-4 sm:pt-10 lg:pt-14 pb-20 sm:pb-28 lg:pb-32"
+    >
+      <div class="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-7">
+        <!-- Eyebrow -->
+        <div data-hero-animate class="flex items-center gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0" aria-hidden="true"></span>
+          <span class="text-xs sm:text-[13px] font-mono tracking-[0.14em] uppercase text-[var(--color-secondary)] font-medium">
             HEY THERE, I'M
           </span>
         </div>
 
-        <!-- 2. Full Name Heading (Single line on desktop) -->
+        <!-- Primary Name Heading (Single line on desktop, immediate visibility) -->
         <div data-hero-animate>
-          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.5rem] font-bold tracking-[-0.035em] text-[var(--color-primary)] leading-[1.05] whitespace-normal sm:whitespace-nowrap">
+          <RevealText
+            tag="h1"
+            class="text-headline-display text-[var(--color-primary)] whitespace-normal lg:whitespace-nowrap"
+          >
             Sanchit Marwah.
-          </h1>
+          </RevealText>
         </div>
 
-        <!-- 3. Combined Subtitle and Description in one cohesive supporting block -->
-        <div data-hero-animate class="space-y-2.5 max-w-2xl">
-          <p class="text-lg sm:text-xl lg:text-2xl font-medium tracking-tight text-[var(--color-primary)] leading-snug">
-            Computer Science Student & Web Developer.
+        <!-- Subtitle + Bio Supporting Block -->
+        <div data-hero-animate class="space-y-3 max-w-2xl">
+          <p class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[var(--color-primary)] leading-snug">
+            {PERSONAL_INFO.role}
           </p>
-          <p class="text-base sm:text-lg text-[var(--color-secondary)] leading-relaxed">
+          <p class="text-base sm:text-lg text-[var(--color-secondary)] leading-[1.65]">
             {PERSONAL_INFO.bio}
           </p>
         </div>
 
-        <!-- 5. Primary Action Controls -->
-        <div data-hero-animate class="flex flex-wrap items-center gap-3.5 pt-2">
-          <a href="#projects" class="btn-primary">
-            <span>View Projects</span>
-            <span class="text-xs">↓</span>
-          </a>
-          <a href={PERSONAL_INFO.resumeUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            <span>Resume</span>
-            <span class="text-xs">↗</span>
-          </a>
-          <a
-            href={PERSONAL_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-icon"
-            aria-label="GitHub Profile"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-          </a>
-          <a
-            href={PERSONAL_INFO.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-icon"
-            aria-label="LinkedIn Profile"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
-            </svg>
-          </a>
+        <!-- Hairline Separator + Primary Action Controls -->
+        <div data-hero-animate class="pt-6 border-t border-[var(--color-border)] flex flex-wrap items-center gap-3 sm:gap-3.5 max-w-xl">
+          <div class="inline-flex items-center gap-3 sm:gap-3.5">
+            <a href="#projects" class="btn-primary arrow-shift arrow-shift-down">
+              <span>View Projects</span>
+              <span class="arrow-glyph text-xs" aria-hidden="true">↓</span>
+            </a>
+            <a
+              href={PERSONAL_INFO.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary arrow-shift arrow-shift-ne"
+            >
+              <span>Resume</span>
+              <span class="arrow-glyph text-xs" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="inline-flex items-center gap-3">
+            <a
+              href={PERSONAL_INFO.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-icon"
+              aria-label="GitHub Profile"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </a>
+            <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-icon"
+              aria-label="LinkedIn Profile"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Portrait Container (Preserving original placement and interaction) -->
-      <div class="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end">
-        <div data-hero-portrait class="relative w-64 h-80 sm:w-76 sm:h-96 lg:w-84 lg:h-[430px] rounded-2xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-muted)] shadow-xs">
+      <!-- Portrait with restrained desktop-only parallax -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end" data-parallax-container>
+        <div
+          data-hero-portrait
+          class="relative w-64 h-80 sm:w-76 sm:h-96 lg:w-84 lg:h-[430px] rounded-2xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-muted)]"
+        >
           <img
             src="/images/portrait.jpg"
             alt="Sanchit Marwah portrait"
-            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 ease-in-out cursor-pointer"
+            width="336"
+            height="430"
+            data-parallax-media
+            data-parallax-range="14"
+            class="w-full h-full object-cover lg:scale-[1.07] grayscale hover:grayscale-0 transition-[filter] duration-500 ease-in-out cursor-pointer"
             loading="eager"
             decoding="async"
           />
@@ -89,297 +151,326 @@ import {
       </div>
     </section>
 
-    <!-- 2. SECTION A: ENGINEERING MINDSET AND FOCUS -->
-    <section id="philosophy" class="space-y-8 pt-12 border-t border-[var(--color-border)] scroll-mt-24" data-animate="fade-up">
-      <div class="flex items-center gap-2 font-mono text-xs sm:text-sm text-[var(--color-secondary)]">
-        <span>/ 01</span>
-        <span class="font-sans font-medium text-[var(--color-primary)] text-sm sm:text-base">Engineering Mindset & Focus</span>
-      </div>
+    <!-- 2. SECTION / 01: ENGINEERING MINDSET & FOCUS (Full-bleed --bg-band, open editorial split) -->
+    <section
+      id="philosophy"
+      class="full-bleed-band border-t border-[var(--color-border)] py-20 sm:py-24 lg:py-28 scroll-mt-20"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Column: Sticky Approach Essay -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6" data-animate="fade-up">
+          <SectionHeading
+            index="/ 01"
+            label="Engineering Mindset & Focus"
+          />
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <!-- Left Column: Approach to Software Development -->
-        <div class="lg:col-span-6 space-y-4 p-6 sm:p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs">
-          <span class="text-xs sm:text-[13px] font-mono uppercase tracking-wider text-[var(--color-secondary)] block">
-            Engineering Approach
-          </span>
-          <h2 class="text-xl sm:text-[22px] lg:text-2xl font-normal tracking-tight text-[var(--color-primary)] leading-snug">
-            Building practical software grounded in solid fundamentals.
-          </h2>
-          <p class="text-[15px] sm:text-base text-[var(--color-secondary)] leading-relaxed">
-            As a first-year Computer Science and Engineering student at SRM University, my focus centers on understanding core computing fundamentals before reaching for high-level abstractions. I believe genuine engineering skill is forged by solving real-world challenges with readable, maintainable, and pragmatic code.
-          </p>
-          <p class="text-[15px] sm:text-base text-[var(--color-secondary)] leading-relaxed">
-            Rather than assembling superficial demo projects, I prioritize building functional platforms that serve genuine human needs—such as civic grievance portals and campus collaboration systems. Every project is an opportunity for iterative experimentation, debugging, and continuous technical growth.
-          </p>
+          <div class="space-y-4 pt-2">
+            <span class="text-xs font-mono uppercase tracking-[0.12em] text-[var(--color-secondary)] block">
+              Engineering Approach
+            </span>
+            <RevealText
+              tag="h2"
+              class="text-headline-md text-[var(--color-primary)]"
+            >
+              Building practical software grounded in solid fundamentals.
+            </RevealText>
+            <div class="space-y-4 pt-1 max-w-[56ch] text-[15px] sm:text-base text-[var(--color-secondary)] leading-[1.7]">
+              <p>
+                As a Computer Science and Engineering undergraduate at SRM University, my focus centers on understanding core computing fundamentals before reaching for high-level abstractions. I believe genuine engineering skill is forged by solving real-world challenges with readable, maintainable, and pragmatic code.
+              </p>
+              <p>
+                Rather than assembling superficial demo projects, I prioritize building functional platforms that serve genuine human needs—such as civic grievance portals and campus collaboration systems. Every project is an opportunity for iterative experimentation, debugging, and continuous technical growth.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <!-- Right Column: Current Interests & Technical Areas -->
-        <div class="lg:col-span-6 space-y-4 p-6 sm:p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs">
-          <span class="text-xs sm:text-[13px] font-mono uppercase tracking-wider text-[var(--color-secondary)] block">
-            Current Focus Areas
-          </span>
-          <h2 class="text-xl sm:text-[22px] lg:text-2xl font-normal tracking-tight text-[var(--color-primary)] leading-snug">
-            What I'm exploring and actively refining.
-          </h2>
+        <!-- Right Column: Open Hairline-Divided Focus Rows -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-2 pb-2" data-animate="fade-up">
+            <span class="text-xs font-mono uppercase tracking-[0.12em] text-[var(--color-secondary)] block">
+              Current Focus Areas
+            </span>
+            <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.025em] text-[var(--color-primary)] leading-snug">
+              What I'm exploring and actively refining.
+            </h3>
+          </div>
 
-          <ul class="space-y-3.5 pt-2 text-[15px] sm:text-base text-[var(--color-secondary)] font-sans">
-            <li class="flex items-start gap-3">
-              <span class="font-mono text-xs sm:text-[13px] text-[var(--color-primary)] mt-1 shrink-0">01</span>
-              <div>
-                <strong class="text-[var(--color-primary)] font-medium">Modern Web Development:</strong>
-                <span> Component-driven architectures, responsive layout systems, and accessible interfaces.</span>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="font-mono text-xs sm:text-[13px] text-[var(--color-primary)] mt-1 shrink-0">02</span>
-              <div>
-                <strong class="text-[var(--color-primary)] font-medium">Full-Stack Architecture:</strong>
-                <span> Connecting reactive frontends with REST/GraphQL APIs, relational data stores, and serverless backends.</span>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="font-mono text-xs sm:text-[13px] text-[var(--color-primary)] mt-1 shrink-0">03</span>
-              <div>
-                <strong class="text-[var(--color-primary)] font-medium">Data Structures & Algorithms:</strong>
-                <span> Strengthening disciplined problem-solving and algorithmic complexity analysis in foundational languages.</span>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="font-mono text-xs sm:text-[13px] text-[var(--color-primary)] mt-1 shrink-0">04</span>
-              <div>
-                <strong class="text-[var(--color-primary)] font-medium">Open-Source & Collaboration:</strong>
-                <span> Learning from public codebases, version control workflows with Git, and community peer review.</span>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="font-mono text-xs sm:text-[13px] text-[var(--color-primary)] mt-1 shrink-0">05</span>
-              <div>
-                <strong class="text-[var(--color-primary)] font-medium">Software Engineering Rigor:</strong>
-                <span> Modular structure, meaningful documentation, and thoughtful error handling.</span>
-              </div>
-            </li>
+          <ul class="border-t border-[var(--color-border-strong)] divide-y divide-[var(--color-border)]" data-animate="stagger">
+            {FOCUS_AREAS.map((area) => (
+              <li
+                data-animate-item
+                class="focus-row py-6 sm:py-7 px-2 -mx-2 rounded-lg grid grid-cols-[2.5rem_1fr] sm:grid-cols-[3.5rem_1fr] gap-3 sm:gap-5 items-baseline"
+              >
+                <span class="font-mono tabular-nums-ui text-xs sm:text-sm font-medium text-[var(--color-accent)]">
+                  {area.num}
+                </span>
+                <div class="space-y-1.5">
+                  <strong class="block text-base sm:text-[17px] font-medium text-[var(--color-primary)] tracking-[-0.01em]">
+                    {area.title}
+                  </strong>
+                  <span class="block text-[15px] sm:text-base text-[var(--color-secondary)] leading-[1.65]">
+                    {area.description}
+                  </span>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 3. SECTION B: SELECTED PROJECTS -->
-    <section id="projects" class="space-y-8 pt-12 border-t border-[var(--color-border)] scroll-mt-24" data-animate="fade-up">
-      <div class="flex items-center justify-between text-xs sm:text-sm">
-        <div class="flex items-center gap-2 font-mono text-[var(--color-secondary)]">
-          <span>/ 02</span>
-          <span class="font-sans font-medium text-[var(--color-primary)] text-sm sm:text-base">Selected Projects</span>
-        </div>
-        <a href="/projects" class="text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-1 font-medium">
-          <span>View All Projects</span>
-          <span>↗</span>
-        </a>
+    <!-- 3. SECTION / 02: SELECTED PROJECTS (Open --bg-page, alternating unboxed editorial showcases) -->
+    <section
+      id="projects"
+      class="border-t border-[var(--color-border)] py-20 sm:py-24 lg:py-28 scroll-mt-20 space-y-8 sm:space-y-10"
+    >
+      <div class="pb-6 border-b border-[var(--color-border)]">
+        <SectionHeading
+          index="/ 02"
+          label="Projects"
+          href="/projects"
+          linkLabel="View All Projects"
+          title="Selected Projects"
+        />
       </div>
 
-      <div class="space-y-8 sm:space-y-10" data-animate="stagger">
+      <div data-animate="stagger">
         {VERIFIED_PROJECTS.map((project, index) => (
           <div data-animate-item>
-            <ProjectCard project={project} priority={index === 0} />
+            <ProjectCard
+              project={project}
+              priority={index === 0}
+              variant="editorial"
+              reverse={index % 2 === 1}
+            />
           </div>
         ))}
       </div>
     </section>
 
-    <!-- 4. SECTION C: SKILLS AND TECHNOLOGIES -->
-    <section id="skills" class="space-y-8 pt-12 border-t border-[var(--color-border)] scroll-mt-24" data-animate="fade-up">
-      <div class="flex items-center justify-between text-xs sm:text-sm">
-        <div class="flex items-center gap-2 font-mono text-[var(--color-secondary)]">
-          <span>/ 03</span>
-          <span class="font-sans font-medium text-[var(--color-primary)] text-sm sm:text-base">Skills & Technologies</span>
-        </div>
-        <a href="/stack" class="text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-1 font-medium text-xs sm:text-sm">
-          <span>Explore Full Stack Details</span>
-          <span>↗</span>
-        </a>
+    <!-- 4. SECTION / 03: SKILLS & TECHNOLOGIES (Full-bleed --bg-band, open architectural columns) -->
+    <section
+      id="skills"
+      class="full-bleed-band border-t border-[var(--color-border)] py-20 sm:py-24 lg:py-28 scroll-mt-20 space-y-12 sm:space-y-14"
+    >
+      <div class="space-y-4">
+        <SectionHeading
+          index="/ 03"
+          label="Skills & Technologies"
+          href="/stack"
+          linkLabel="Explore Full Stack Details"
+          title="Technical Stack & Workflow"
+        />
+        <p class="text-base sm:text-lg text-[var(--color-secondary)] leading-relaxed max-w-2xl">
+          Core technologies and tools I work with across frontend and full-stack development.
+        </p>
       </div>
 
-      <div class="p-6 sm:p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs space-y-8">
-        <div class="space-y-1.5 max-w-xl">
-          <h3 class="text-xl sm:text-[22px] lg:text-2xl font-normal tracking-tight text-[var(--color-primary)]">
-            Technical Stack & Workflow
-          </h3>
-          <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed">
-            Core technologies and tools I work with across frontend and full-stack development.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-animate="stagger">
-          {VERIFIED_SKILLS.map((section) => (
-            <div class="space-y-4" data-animate-item>
-              <h4 class="text-xs sm:text-[13px] font-mono uppercase tracking-wider text-[var(--color-secondary)] pb-2 border-b border-[var(--color-border)]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12" data-animate="stagger">
+        {VERIFIED_SKILLS.map((section, idx) => (
+          <div
+            class="space-y-5 pt-6 border-t border-[var(--color-border-strong)]"
+            data-animate-item
+          >
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-sm font-mono uppercase tracking-[0.1em] text-[var(--color-primary)] font-medium">
                 {section.category}
-              </h4>
-              <div class="flex flex-wrap gap-2.5 sm:gap-3">
-                {section.items.map((skill) => (
-                  <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-[var(--color-border)] bg-[var(--bg-page)] hover:border-[var(--color-primary)]/40 transition-colors shadow-2xs group">
-                    <div class="w-5 h-5 flex items-center justify-center shrink-0">
-                      <TechIcon name={skill.name} />
-                    </div>
-                    <span class="text-xs sm:text-[13px] text-[var(--color-primary)] font-medium">
-                      {skill.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              </h3>
+              <span class="font-mono tabular-nums-ui text-xs text-[var(--color-secondary)]">
+                0{idx + 1}
+              </span>
             </div>
-          ))}
-        </div>
+
+            <div class="flex flex-wrap gap-2.5 sm:gap-3">
+              {section.items.map((skill) => (
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-border-strong)] hover:-translate-y-0.5 transition-all group">
+                  <div class="w-5 h-5 flex items-center justify-center shrink-0">
+                    <TechIcon name={skill.name} />
+                  </div>
+                  <span class="text-xs sm:text-[13px] text-[var(--color-primary)] font-medium">
+                    {skill.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
 
-    <!-- 5. SECTION D: CURRENT JOURNEY -->
-    <section id="journey" class="space-y-8 pt-12 border-t border-[var(--color-border)] scroll-mt-24" data-animate="fade-up">
-      <div class="flex items-center justify-between text-xs sm:text-sm">
-        <div class="flex items-center gap-2 font-mono text-[var(--color-secondary)]">
-          <span>/ 04</span>
-          <span class="font-sans font-medium text-[var(--color-primary)] text-sm sm:text-base">Current Journey</span>
-        </div>
-        <a href="/journey" class="text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-1 font-medium text-xs sm:text-sm">
-          <span>View Complete Journey Details</span>
-          <span>↗</span>
-        </a>
-      </div>
-
-      <div class="p-6 sm:p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xs space-y-6">
-        <div class="space-y-1.5">
-          <h3 class="text-xl sm:text-[22px] lg:text-2xl font-normal tracking-tight text-[var(--color-primary)]">
-            Academic & Development Milestones
-          </h3>
-          <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed">
+    <!-- 5. SECTION / 04: CURRENT JOURNEY (Open --bg-page, sticky summary + scroll-drawn timeline) -->
+    <section
+      id="journey"
+      class="border-t border-[var(--color-border)] py-20 sm:py-24 lg:py-28 scroll-mt-20"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Sticky Overview -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5" data-animate="fade-up">
+          <SectionHeading
+            index="/ 04"
+            label="Current Journey"
+            title="Academic & Development Milestones"
+          />
+          <p class="text-[15px] sm:text-base text-[var(--color-secondary)] leading-[1.68]">
             Educational timeline from secondary school to ongoing university computer science studies.
           </p>
+          <div class="pt-1">
+            <a
+              href="/journey"
+              class="link-underline arrow-shift arrow-shift-ne inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-primary)] py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded"
+            >
+              <span>View Complete Journey Details</span>
+              <span class="arrow-glyph text-xs" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
-        <div class="relative pl-6 sm:pl-8 ml-2 space-y-8" data-animate="stagger">
-          <!-- Animated vertical timeline line -->
-          <div
-            data-timeline-track
-            class="absolute left-0 top-2 bottom-2 w-[1px] bg-[var(--color-border)] origin-top transition-transform duration-700"
-            aria-hidden="true"
-          />
+        <!-- Right Open Scroll-Drawn Vertical Timeline -->
+        <div class="lg:col-span-8">
+          <div class="relative pl-7 sm:pl-10 space-y-12" data-animate="stagger">
+            <!-- Base hairline rail (always visible even without JS or with reduced motion) -->
+            <div
+              class="absolute left-[5px] top-2 bottom-2 w-[1px] bg-[var(--color-border)]"
+              aria-hidden="true"
+            />
+            <!-- Scroll-drawn Signal Teal overlay track (animated via existing Motion architecture) -->
+            <div
+              data-timeline-track
+              class="absolute left-[5px] top-2 bottom-2 w-[1px] bg-[var(--color-accent)] origin-top"
+              aria-hidden="true"
+            />
 
-          {VERIFIED_EDUCATION.map((item) => {
-            const isOngoing = item.status === 'Ongoing';
-            return (
-              <div class="relative group" data-animate-item>
-                <!-- Indicator Node -->
-                <div
-                  class:list={[
-                    'absolute -left-[29px] sm:-left-[37px] top-1.5 w-3 h-3 rounded-full transition-transform duration-300 group-hover:scale-125',
-                    isOngoing
-                      ? 'bg-[var(--color-primary)] ring-4 ring-[var(--color-primary)]/20'
-                      : 'bg-[var(--color-secondary)] ring-4 ring-[var(--bg-page)]'
-                  ]}
-                  aria-hidden="true"
-                />
+            {VERIFIED_EDUCATION.map((item) => {
+              const isOngoing = item.status === 'Ongoing';
+              return (
+                <div class="relative group pb-10 border-b border-[var(--color-border)] last:border-b-0 last:pb-0" data-animate-item>
+                  <!-- Timeline Node -->
+                  <div
+                    class:list={[
+                      'absolute -left-[28px] sm:-left-[40px] top-1.5 w-[11px] h-[11px] rounded-full transition-transform duration-300 group-hover:scale-125',
+                      isOngoing
+                        ? 'bg-[var(--color-accent)] ring-4 ring-[var(--color-accent-soft)]'
+                        : 'bg-[var(--color-secondary)] ring-4 ring-[var(--bg-page)]',
+                    ]}
+                    aria-hidden="true"
+                  />
 
-                <div class="space-y-2 max-w-2xl">
-                  <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-[13px]">
-                    <span class="font-medium text-[var(--color-primary)]">
-                      {item.stage}
-                    </span>
-                    {item.period && <span class="font-mono text-[var(--color-secondary)]">{item.period}</span>}
-                    <span
-                      class:list={[
-                        'px-2 py-0.5 rounded-full border text-[11px] font-mono',
-                        isOngoing
-                          ? 'border-[var(--color-primary)] text-[var(--color-primary)] font-medium'
-                          : 'border-[var(--color-border)] text-[var(--color-secondary)]'
-                      ]}
-                    >
-                      {item.status}
-                    </span>
+                  <div class="space-y-2.5 max-w-2xl">
+                    <div class="flex flex-wrap items-center gap-3 text-xs sm:text-[13px]">
+                      <span class="font-medium text-[var(--color-primary)]">
+                        {item.stage}
+                      </span>
+                      {item.period && (
+                        <span class="font-mono tabular-nums-ui text-[var(--color-secondary)]">
+                          {item.period}
+                        </span>
+                      )}
+                      <span
+                        class:list={[
+                          'px-2.5 py-0.5 rounded-full text-[11px] font-mono',
+                          isOngoing
+                            ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-medium border border-[var(--color-accent)]/30'
+                            : 'border border-[var(--color-border)] text-[var(--color-secondary)]',
+                        ]}
+                      >
+                        {item.status}
+                      </span>
+                    </div>
+
+                    {item.institution && (
+                      <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
+                        {item.institution}
+                      </h3>
+                    )}
+                    {item.board && (
+                      <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[var(--color-primary)]">
+                        {item.board}
+                      </h3>
+                    )}
+
+                    <p class="text-[15px] sm:text-base text-[var(--color-secondary)] leading-[1.68]">
+                      {item.description}
+                    </p>
                   </div>
-
-                  {item.institution && (
-                    <h4 class="text-base sm:text-lg font-medium text-[var(--color-primary)]">
-                      {item.institution}
-                    </h4>
-                  )}
-                  {item.board && (
-                    <h4 class="text-base sm:text-lg font-medium text-[var(--color-primary)]">
-                      {item.board}
-                    </h4>
-                  )}
-
-                  <p class="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed">
-                    {item.description}
-                  </p>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. SECTION E: CONTACT SECTION AT THE BOTTOM -->
-    <section id="contact" class="space-y-8 pt-12 border-t border-[var(--color-border)] scroll-mt-24" data-animate="fade-up">
-      <div class="flex items-center gap-2 font-mono text-xs sm:text-sm text-[var(--color-secondary)]">
-        <span>/ 05</span>
-        <span class="font-sans font-medium text-[var(--color-primary)] text-sm sm:text-base">Contact & Connect</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <!-- Left: Statement & Direct Coordinates -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="space-y-3">
-            <h2 class="text-3xl sm:text-4xl font-normal tracking-tight text-[var(--color-primary)] leading-tight">
-              Let's build something meaningful.
-            </h2>
-            <p class="text-base sm:text-lg text-[var(--color-secondary)] leading-relaxed">
+    <!-- 6. SECTION / 05: CONTACT & CONNECT (Full-bleed --bg-band, flush into inverted dark Footer) -->
+    <section
+      id="contact"
+      class="full-bleed-band border-t border-[var(--color-border)] pt-20 sm:pt-24 lg:pt-28 pb-20 sm:pb-24 lg:pb-28 -mb-10 sm:-mb-16 lg:-mb-20 scroll-mt-20"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left: Statement & Direct Channels -->
+        <div class="lg:col-span-5 space-y-8" data-animate="fade-up">
+          <div class="space-y-4">
+            <SectionHeading
+              index="/ 05"
+              label="Contact & Connect"
+              title="Let's build something meaningful."
+            />
+            <p class="text-base sm:text-lg text-[var(--color-secondary)] leading-[1.65]">
               Interested in web development, engineering, open-source collaboration or building useful products? I'd be happy to connect.
             </p>
           </div>
 
-          <!-- Direct Channels Cards -->
-          <div class="space-y-3 pt-2">
+          <div class="border-t border-[var(--color-border-strong)] divide-y divide-[var(--color-border)]">
             <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              class="flex items-center justify-between p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-primary)]/40 transition-colors group"
+              href={directGmailUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-row arrow-shift arrow-shift-ne flex items-center justify-between gap-4 py-4 px-2 -mx-2 rounded-lg group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+              title="Open Gmail compose in a new tab"
             >
-              <div>
+              <div class="min-w-0">
                 <span class="text-xs font-mono text-[var(--color-secondary)] block">Direct Email</span>
-                <span class="text-[15px] sm:text-base font-medium text-[var(--color-primary)]">{PERSONAL_INFO.email}</span>
+                <span class="text-[15px] sm:text-base font-medium text-[var(--color-primary)] break-all sm:break-normal">
+                  {PERSONAL_INFO.email}
+                </span>
               </div>
-              <span class="text-xs sm:text-sm text-[var(--color-secondary)] group-hover:text-[var(--color-primary)] transition-colors">↗</span>
+              <span class="arrow-glyph text-sm text-[var(--color-secondary)] group-hover:text-[var(--color-accent)] transition-colors shrink-0" aria-hidden="true">↗</span>
             </a>
 
             <a
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center justify-between p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-primary)]/40 transition-colors group"
+              class="channel-row arrow-shift arrow-shift-ne flex items-center justify-between gap-4 py-4 px-2 -mx-2 rounded-lg group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
             >
-              <div>
+              <div class="min-w-0">
                 <span class="text-xs font-mono text-[var(--color-secondary)] block">GitHub Activity</span>
-                <span class="text-[15px] sm:text-base font-medium text-[var(--color-primary)]">github.com/Sanchit0307</span>
+                <span class="text-[15px] sm:text-base font-medium text-[var(--color-primary)] break-all sm:break-normal">
+                  github.com/Sanchit0307
+                </span>
               </div>
-              <span class="text-xs sm:text-sm text-[var(--color-secondary)] group-hover:text-[var(--color-primary)] transition-colors">↗</span>
+              <span class="arrow-glyph text-sm text-[var(--color-secondary)] group-hover:text-[var(--color-accent)] transition-colors shrink-0" aria-hidden="true">↗</span>
             </a>
 
             <a
               href={PERSONAL_INFO.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center justify-between p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-primary)]/40 transition-colors group"
+              class="channel-row arrow-shift arrow-shift-ne flex items-center justify-between gap-4 py-4 px-2 -mx-2 rounded-lg group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
             >
-              <div>
+              <div class="min-w-0">
                 <span class="text-xs font-mono text-[var(--color-secondary)] block">Professional Profile</span>
-                <span class="text-[15px] sm:text-base font-medium text-[var(--color-primary)]">linkedin.com/in/sanchit-marwah</span>
+                <span class="text-[15px] sm:text-base font-medium text-[var(--color-primary)] break-all sm:break-normal">
+                  linkedin.com/in/sanchit-marwah
+                </span>
               </div>
-              <span class="text-xs sm:text-sm text-[var(--color-secondary)] group-hover:text-[var(--color-primary)] transition-colors">↗</span>
+              <span class="arrow-glyph text-sm text-[var(--color-secondary)] group-hover:text-[var(--color-accent)] transition-colors shrink-0" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
-        <!-- Right: Contact Form -->
-        <div class="lg:col-span-7">
+        <!-- Right: Preserved Contact Form -->
+        <div class="lg:col-span-7" data-animate="fade-up">
           <ContactForm client:load />
         </div>
       </div>
